@@ -57,3 +57,26 @@ En développement :
 ```bash
 npm run dev
 ```
+
+## Docker
+
+Construire l’image depuis ce dossier :
+
+```bash
+docker build -t shopflow/catalogue:dev .
+```
+
+Lancer le service :
+
+```bash
+docker run --rm --name shopflow-catalogue \
+  -e DATABASE_URL=postgresql://shopflow:shopflow@host.docker.internal:5433/shopflow \
+  -p 3000:3000 \
+  shopflow/catalogue:dev
+```
+
+Le conteneur expose le port `3000` et possède un healthcheck sur :
+
+```text
+GET /health
+```
