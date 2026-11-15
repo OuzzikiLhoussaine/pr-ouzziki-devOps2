@@ -53,6 +53,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Kubernetes et Ingress | ✅ Manifests créés |
 | Scripts de déploiement Kubernetes | ✅ Terminés |
 | Pipeline Jenkins monorepo | ✅ Créé |
+| Monitoring Nagios | ✅ Configuration créée |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
 
@@ -208,6 +209,10 @@ Le script de déploiement applique les ressources dans l’ordre suivant : names
 Le pipeline unique [`Jenkinsfile`](Jenkinsfile) teste les trois APIs, valide le frontend, construit les quatre images Docker et permet de publier ou déployer avec des paramètres Jenkins.
 
 La configuration et les prérequis sont documentés dans [`ci/README.md`](ci/README.md).
+
+## Monitoring
+
+La configuration Nagios surveille les quatre composants avec leurs endpoints de santé. Les fichiers et la procédure de test sont documentés dans [`monitoring/README.md`](monitoring/README.md).
 
 ## Workflow Git
 
