@@ -382,5 +382,3 @@ CI/CD, supervision, versioning et gouvernance Git.
 
 ---
 
-*Document généré en novembre 2026 — captures d'écran disponibles dans
-[`docs/screenshots/`](docs/screenshots/).*
