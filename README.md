@@ -44,7 +44,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Initialisation du monorepo | ✅ Terminée |
 | Architecture et documentation | ✅ Initialisées |
 | API Catalogue | ✅ Terminée |
-| API Panier | ⏳ À développer |
+| API Panier | ✅ Terminée |
 | API Commandes | ⏳ À développer |
 | Frontend | ⏳ À développer |
 | Tests automatisés Catalogue | ✅ Terminés |
@@ -75,6 +75,14 @@ docker build -t shopflow/catalogue:dev .
 ```
 
 Les détails d’installation et de configuration se trouvent dans [`services/catalogue/README.md`](services/catalogue/README.md).
+
+### Service Panier
+
+- API de consultation, ajout et retrait des articles ;
+- validation des identifiants, produits et quantités ;
+- communication avec le Catalogue via `CATALOGUE_URL` ;
+- stockage temporaire en mémoire ;
+- contrat et commandes de lancement dans [`services/panier/README.md`](services/panier/README.md).
 
 ## Principes techniques
 

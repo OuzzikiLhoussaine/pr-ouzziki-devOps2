@@ -1,0 +1,61 @@
+# Service Panier
+
+Service responsable de la gestion des paniers utilisateurs.
+
+## Routes
+
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/health` | Vérification de disponibilité |
+| `GET` | `/cart/:userId` | Consultation du panier |
+| `POST` | `/cart/:userId/add` | Ajout ou incrément d’un produit |
+| `DELETE` | `/cart/:userId/remove/:productId` | Retrait d’un produit |
+
+Le panier est actuellement stocké en mémoire. Il sera possible de remplacer ce stockage par Redis lors d’une étape ultérieure.
+
+## Contrat d’ajout
+
+Requête :
+
+```json
+{
+  "productId": 1,
+  "quantity": 2
+}
+```
+
+Réponse :
+
+```json
+{
+  "userId": "user1",
+  "items": [
+    {
+      "productId": 1,
+      "name": "Laptop Pro 14",
+      "quantity": 2,
+      "unitPrice": 1299.99
+    }
+  ],
+  "totalAmount": 2599.98
+}
+```
+
+## Variables d’environnement
+
+| Variable | Description | Valeur par défaut |
+|---|---|---|
+| `PORT` | Port HTTP du service | `3001` |
+| `CATALOGUE_URL` | URL interne du Catalogue | `http://localhost:3000` |
+| `COMMANDES_URL` | URL interne prévue pour le checkout | `http://localhost:3002` |
+
+## Installation et lancement
+
+```bash
+cd services/panier
+npm install
+cp .env.example .env
+npm start
+```
+
+Le service est disponible sur `http://localhost:3001`.
