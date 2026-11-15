@@ -12,14 +12,24 @@
   h3 { font-size: 12pt; margin: 14px 0 6px; }
   p { margin: 6px 0 10px; text-align: justify; }
   .pagebreak { page-break-before: always; }
-  .titlepage { page-break-after: always; text-align: center; padding-top: 3.2cm; }
-  .titlepage .inst { font-size: 13pt; letter-spacing: 1px; text-transform: uppercase; }
-  .titlepage .rule { border-top: 2px solid #10214b; margin: 22px auto; width: 60%; }
-  .titlepage .module { font-size: 12.5pt; margin-top: 8px; }
-  .titlepage h1.title { border: 0; font-size: 21pt; margin: 46px 0 10px; color: #10214b; }
-  .titlepage .subtitle { font-size: 13pt; color: #333; margin-bottom: 60px; }
-  .titlepage .author { font-size: 13pt; margin: 26px 0; }
-  .titlepage .year { margin-top: 80px; font-size: 11.5pt; color: #444; }
+  .titlepage { page-break-after: always; text-align: center; padding-top: 0.6cm; }
+  .headerlogos { width: 100%; border-collapse: collapse; margin-top: 0.4cm; }
+  .headerlogos td { vertical-align: middle; text-align: center; border: none; background: none; }
+  .headerlogos img.logo-left { width: 5.4cm; }
+  .headerlogos img.logo-right { width: 3.6cm; }
+  .headertitle { font-weight: bold; font-size: 13.5pt; line-height: 1.55; letter-spacing: 0.5px; }
+  .dept { font-style: italic; font-size: 13pt; margin: 1.0cm 0 0.15cm; }
+  .master { font-size: 11.5pt; }
+  .tpbox { border: 1.5px solid #444; padding: 12px 16px; margin: 1.5cm 1.6cm 0; text-align: center; }
+  .tpbox .kind { font-style: italic; font-size: 12pt; }
+  .tpbox .tptitle { font-weight: bold; font-size: 14.5pt; margin: 8px 0 2px; }
+  .tpbox .tpsub { font-size: 10.5pt; }
+  .tpbox .module { font-size: 10.5pt; margin-top: 7px; }
+  .realise { font-style: italic; margin-top: 1.7cm; font-size: 12pt; }
+  .student { font-weight: bold; font-size: 14pt; letter-spacing: 0.8px; margin-top: 7px; }
+  .encadre { font-style: italic; margin-top: 1.4cm; font-size: 12pt; }
+  .prof { font-weight: bold; font-size: 13pt; margin-top: 7px; }
+  .annee { margin-top: 2.3cm; font-size: 12pt; }
   .abstract { margin: 0 1.2cm; }
   .abstract .kw { font-style: italic; }
   ul, ol { margin: 4px 0 10px 22px; padding: 0; }
@@ -41,15 +51,31 @@
 
 <!-- ============ PAGE DE GARDE ============ -->
 <div class="titlepage">
-  <div class="inst">Université Abdelmalek Essaâdi</div>
-  <div class="inst">Faculté Polydisciplinaire de Larache</div>
-  <div class="rule"></div>
-  <div class="module">Module : DevOps II — Mini-projet (Groupe 2)</div>
-  <h1 class="title">ShopFlow / ShopSmart</h1>
-  <div class="subtitle">Plateforme e-commerce microservices avec chaîne DevOps complète :<br/>
-  conteneurisation, CI/CD, orchestration Kubernetes et supervision Nagios</div>
-  <div class="author"><b>Réalisé par :</b> Ouzziki Lhoussaine</div>
-  <div class="year">Année universitaire 2025-2026</div>
+  <table class="headerlogos">
+    <tr>
+      <td style="width:36%"><img class="logo-left" src="images/logo-fpl.png" alt="Faculté Polydisciplinaire de Larache"/></td>
+      <td style="width:28%"><div class="headertitle">FACULTÉ<br/>POLYDISCIPLINAIRE<br/>À LARACHE</div></td>
+      <td style="width:36%"><img class="logo-right" src="images/logo-uae.png" alt="Université Abdelmalek Essaâdi"/></td>
+    </tr>
+  </table>
+
+  <div class="dept">Département Informatique</div>
+  <div class="master">Master DevOps et Cloud Computing</div>
+
+  <div class="tpbox">
+    <div class="kind">Compte rendu du Mini-projet (Groupe 2)</div>
+    <div class="tptitle">ShopFlow / ShopSmart<br/>Plateforme e-commerce microservices<br/>avec chaîne DevOps complète</div>
+    <div class="tpsub">Conteneurisation, CI/CD, orchestration Kubernetes<br/>et supervision Nagios</div>
+    <div class="module">Module : DevOps II</div>
+  </div>
+
+  <div class="realise">Réalisé par</div>
+  <div class="student">OUZZIKI LHOUSSAINE</div>
+
+  <div class="encadre">Encadré par</div>
+  <div class="prof">Pr. Mohamed NACHAT</div>
+
+  <div class="annee">Année Universitaire : 2026–2027</div>
 </div>
 
 <!-- ============ RÉSUMÉ ============ -->
