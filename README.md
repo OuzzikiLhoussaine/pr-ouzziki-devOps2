@@ -318,6 +318,8 @@ Chaque fonctionnalité doit être développée sur une branche dédiée, testée
 
 Les règles détaillées sont disponibles dans [`CONTRIBUTING.md`](CONTRIBUTING.md). La branche `dev` est utilisée pour l’intégration avant publication sur `main`.
 
+La branche `main` est protégée sur GitHub : Pull Request obligatoire, revue requise, historique linéaire, résolution des conversations et interdiction des force-push.
+
 ## Licence
 
 Projet académique réalisé dans le cadre du module DevOps II.

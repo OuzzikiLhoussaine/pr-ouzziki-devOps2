@@ -61,6 +61,8 @@ Chaque Pull Request doit expliquer :
 
 La checklist est disponible dans `.github/pull_request_template.md`.
 
+La branche `main` est protégée sur GitHub. Les changements doivent passer par une Pull Request avec au moins une approbation. Le propriétaire du dépôt conserve le bypass administrateur nécessaire pour un projet individuel.
+
 ## Publication
 
 Les releases sont créées depuis `main` avec un tag sémantique :
