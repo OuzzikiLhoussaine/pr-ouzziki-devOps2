@@ -25,6 +25,8 @@ Le catalogue contient six produits avec des illustrations SVG locales dans `html
 
 Les illustrations sont légères, versionnées avec le frontend et ne dépendent d’aucun service d’images externe.
 
+La version ShopSmart a été vérifiée sur Minikube avec six produits visibles via l’Ingress.
+
 ## API utilisées
 
 Les appels utilisent des URLs relatives pour fonctionner derrière l’Ingress Kubernetes :

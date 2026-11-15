@@ -22,6 +22,8 @@ Les dépendances runtime des trois services passent `npm audit --omit=dev` sans 
 
 Le pipeline Jenkins a été exécuté avec succès jusqu’au déploiement Kubernetes : build `#8`, tag d’image `v8`, publication Docker Hub et rollouts Kubernetes validés.
 
+La mise à jour ShopSmart a également été déployée sur Minikube : frontend visible via l’Ingress et six produits disponibles dans le Catalogue.
+
 Le déploiement Kubernetes sur Minikube est validé. La validation externe des routes Ingress nécessite encore l’exécution de `minikube tunnel` avec le driver Docker.
 
 ## Validation Minikube
