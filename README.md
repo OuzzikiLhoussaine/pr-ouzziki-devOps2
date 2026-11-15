@@ -2,7 +2,7 @@
 
 Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
-Version actuelle : **0.1.0** — première version intégrée.
+Version actuelle : **0.2.0** — version validée sur Minikube.
 
 ## Sécurité des dépendances
 

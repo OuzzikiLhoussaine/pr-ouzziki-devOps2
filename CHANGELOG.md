@@ -20,6 +20,17 @@ MAJEURE.MINEURE.CORRECTIF
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
+## [0.2.0] — 2026-11-15
+
+### Ajouté
+
+- démarrage et configuration du cluster Minikube avec le driver Docker ;
+- activation de l’Ingress et du metrics-server ;
+- validation des Deployments et Services Kubernetes ;
+- validation des routes Ingress du Catalogue, du Panier, des Commandes et du Frontend ;
+- procédure de test avec `kubectl port-forward` lorsque `minikube tunnel` n’est pas disponible ;
+- documentation de sécurité des dépendances.
+
 ## [0.1.0] — 2026-11-15
 
 ### Ajouté
@@ -37,7 +48,7 @@ MAJEURE.MINEURE.CORRECTIF
 - pipeline Jenkins monorepo ;
 - configuration Nagios et checks HTTP ;
 - documentation d’architecture et contrats d’API.
-- validation des Deployments, Services et routes Ingress sur Minikube.
 
-[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.1.0...HEAD
+[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.0
 [0.1.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.1.0
