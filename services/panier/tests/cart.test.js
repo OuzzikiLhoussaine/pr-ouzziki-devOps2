@@ -103,6 +103,18 @@ describe('POST /cart/:userId/add', () => {
   });
 });
 
+describe('DELETE /cart/:userId', () => {
+  test('vide le panier après une commande', async () => {
+    await request(app).post('/cart/user1/add').send({ productId: 1, quantity: 2 });
+
+    const response = await request(app).delete('/cart/user1');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ userId: 'user1', items: [], totalAmount: 0 });
+    expect((await request(app).get('/cart/user1')).body.items).toEqual([]);
+  });
+});
+
 describe('DELETE /cart/:userId/remove/:productId', () => {
   test('supprime un produit présent', async () => {
     await request(app).post('/cart/user1/add').send({ productId: 1 });

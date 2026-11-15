@@ -27,6 +27,15 @@ router.get('/:userId', (req, res) => {
   return res.status(200).json(formatCart(req.params.userId));
 });
 
+router.delete('/:userId', (req, res) => {
+  if (!isValidUserId(req.params.userId)) {
+    return res.status(400).json({ error: 'userId is required' });
+  }
+
+  carts.delete(req.params.userId);
+  return res.status(200).json(formatCart(req.params.userId));
+});
+
 router.post('/:userId/add', async (req, res) => {
   const { userId } = req.params;
   const { productId, quantity = 1 } = req.body || {};

@@ -95,6 +95,20 @@ Réponse `200` :
 
 Un panier vide retourne `200` avec `items: []` et `totalAmount: 0`.
 
+### `DELETE /api/panier/cart/:userId`
+
+Vide le panier après la création réussie d’une commande.
+
+Réponse `200` :
+
+```json
+{
+  "userId": "user1",
+  "items": [],
+  "totalAmount": 0
+}
+```
+
 ### `POST /api/panier/cart/:userId/add`
 
 Requête :

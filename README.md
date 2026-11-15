@@ -185,6 +185,7 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - six produits avec illustrations SVG locales ;
 - appels API relatifs préparés pour l’Ingress ;
 - ajout au panier, suppression, total et création de commande ;
+- vidage automatique du panier après création réussie d’une commande ;
 - historique des commandes avec statuts ;
 - image Nginx Alpine avec healthcheck ;
 - documentation dans [`frontend/README.md`](frontend/README.md).

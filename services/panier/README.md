@@ -8,6 +8,7 @@ Service responsable de la gestion des paniers utilisateurs.
 |---|---|---|
 | `GET` | `/health` | Vérification de disponibilité |
 | `GET` | `/cart/:userId` | Consultation du panier |
+| `DELETE` | `/cart/:userId` | Vidage du panier après commande |
 | `POST` | `/cart/:userId/add` | Ajout ou incrément d’un produit |
 | `DELETE` | `/cart/:userId/remove/:productId` | Retrait d’un produit |
 

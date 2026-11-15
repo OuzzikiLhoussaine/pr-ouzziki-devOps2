@@ -80,7 +80,15 @@ async function checkout() {
   try {
     const cart = await requestJson(`/api/panier/cart/${USER_ID}`);
     const order = await requestJson('/api/commandes/orders', { method: 'POST', body: JSON.stringify(cart) });
+    try {
+      await requestJson(`/api/panier/cart/${USER_ID}`, { method: 'DELETE' });
+    } catch (clearError) {
+      setMessage('cart-message', `Commande #${order.orderId} créée, mais le panier n’a pas pu être vidé : ${clearError.message}`, 'error');
+      return;
+    }
     setMessage('cart-message', `Commande #${order.orderId} créée avec succès.`, 'success');
+    await loadCart();
+    await updateCartCount();
   } catch (error) { setMessage('cart-message', `Commande indisponible : ${error.message}`, 'error'); }
   finally { button.disabled = false; }
 }
