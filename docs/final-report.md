@@ -4,7 +4,7 @@
 **Auteur :** Ouzziki Lhoussaine
 **Cours :** DevOps II
 **Dépôt :** https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2
-**Version livrée :** `v0.2.4` (releases `v0.1.0` → `v0.2.4`)
+**Version livrée :** `v1.0.0` (releases `v0.1.0` → `v1.0.0`)
 **Date :** Novembre 2026
 
 ---
@@ -281,6 +281,7 @@ publiée comme GitHub Release avec ses notes :
 | `v0.2.2` | Intégration Nagios |
 | `v0.2.3` | Vidage du panier après commande |
 | `v0.2.4` | Identité visuelle ShopSmart, 6 produits, photos réalistes |
+| `v1.0.0` | **Version finale** : rapport complet, diagrammes, CI/CD, K8s, Nagios validés |
 
 ![GitHub Releases](screenshots/18-github-releases.png)
 

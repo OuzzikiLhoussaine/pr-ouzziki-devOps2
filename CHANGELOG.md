@@ -20,6 +20,22 @@ MAJEURE.MINEURE.CORRECTIF
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
+## [1.0.0] — 2026-11-15
+
+### Version finale
+
+- rapport final complet avec 18 captures d'écran (`docs/final-report.md`, devenu README) ;
+- diagrammes d'architecture vectoriels (monorepo + architecture logique) ;
+- pipeline Jenkins build #8 : tests, build, publication Docker Hub, déploiement Kubernetes ;
+- déploiement Minikube validé (pods, deployments, services, Ingress) ;
+- supervision Nagios des quatre composants ShopSmart (HTTP 200 sur `/health`) ;
+- identité visuelle ShopSmart : logo, palette bleu nuit/violet, prix en MAD ;
+- catalogue dynamique : recherche instantanée, tri, fiche produit détaillée ;
+- panier vidé automatiquement après commande, confirmation par toast ;
+- photo réaliste du Hub USB-C mise à jour ;
+- gouvernance : protection de `main`, workflow `feature/*` → `dev` → `main` ;
+- releases `v0.1.0` → `v0.2.4` consolidées dans la version 1.0.0.
+
 ## [0.2.4] — 2026-11-15
 
 ### Ajouté
