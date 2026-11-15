@@ -64,9 +64,36 @@ async function loadProducts() {
     const count = document.getElementById('product-count');
     if (count) count.textContent = `${products.length} produit${products.length > 1 ? 's' : ''}`;
     if (!products.length) { list.innerHTML = '<p class="empty-state">Aucun produit disponible actuellement.</p>'; return; }
-    list.innerHTML = products.map((product) => `<article class="product-card"><div class="product-visual"><img src="${PRODUCT_IMAGES[product.id] || 'images/laptop-pro-14.svg'}" alt="${escapeHtml(product.name)}" loading="lazy" /></div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopSmart')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div></article>`).join('');
-    list.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.productId, button)));
+    list.innerHTML = products.map((product) => `<article class="product-card" data-product-id="${product.id}" tabindex="0" role="button" aria-label="Voir le détail de ${escapeHtml(product.name)}"><div class="product-visual"><img src="${PRODUCT_IMAGES[product.id] || 'images/laptop-pro-14.jpg'}" alt="${escapeHtml(product.name)}" loading="lazy" /></div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopSmart')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div><span class="detail-hint">Cliquer pour voir le détail →</span></article>`).join('');
+    list.querySelectorAll('.product-card').forEach((card) => {
+      const product = products.find((item) => String(item.id) === card.dataset.productId);
+      card.addEventListener('click', () => openProductModal(product));
+      card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(product); } });
+    });
+    list.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); addToCart(button.dataset.productId, button); }));
   } catch (error) { setMessage('catalogue-message', `Catalogue indisponible : ${error.message}`, 'error'); }
+}
+
+function openProductModal(product) {
+  if (!product) return;
+  const modal = document.getElementById('product-modal');
+  document.getElementById('modal-product-image').src = PRODUCT_IMAGES[product.id] || 'images/laptop-pro-14.jpg';
+  document.getElementById('modal-product-image').alt = product.name;
+  document.getElementById('modal-product-name').textContent = product.name;
+  document.getElementById('modal-product-description').textContent = product.description || 'Produit ShopSmart';
+  document.getElementById('modal-product-price').textContent = money(product.price);
+  document.getElementById('modal-product-stock').textContent = `${product.stock} disponible${product.stock > 1 ? 's' : ''}`;
+  const addButton = document.getElementById('modal-add-button');
+  addButton.dataset.productId = product.id;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  addButton.focus();
+}
+
+function closeProductModal() {
+  const modal = document.getElementById('product-modal');
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
 }
 
 async function addToCart(productId, button) {
@@ -124,4 +151,10 @@ async function loadHistory() {
 
 function formatDate(value) { return value ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : 'Date inconnue'; }
 
-document.addEventListener('DOMContentLoaded', () => { updateCartCount(); loadProducts(); loadCart(); loadHistory(); document.getElementById('checkout-button')?.addEventListener('click', checkout); });
+document.addEventListener('DOMContentLoaded', () => {
+  updateCartCount(); loadProducts(); loadCart(); loadHistory();
+  document.getElementById('checkout-button')?.addEventListener('click', checkout);
+  document.querySelectorAll('[data-close-modal]').forEach((element) => element.addEventListener('click', closeProductModal));
+  document.getElementById('modal-add-button')?.addEventListener('click', (event) => addToCart(event.currentTarget.dataset.productId, event.currentTarget));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProductModal(); });
+});

@@ -39,6 +39,21 @@
       </section>
     </main>
 
+    <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-product-name">
+      <div class="modal-backdrop" data-close-modal></div>
+      <article class="modal-card">
+        <button class="modal-close" type="button" aria-label="Fermer" data-close-modal>×</button>
+        <div class="modal-image-wrap"><img id="modal-product-image" src="" alt="" /></div>
+        <div class="modal-content">
+          <span class="section-kicker">Détail du produit</span>
+          <h2 id="modal-product-name"></h2>
+          <p id="modal-product-description" class="modal-description"></p>
+          <div class="modal-meta"><strong id="modal-product-price"></strong><span id="modal-product-stock"></span></div>
+          <button id="modal-add-button" class="button button-dark full-width" type="button">Ajouter au panier <span>+</span></button>
+        </div>
+      </article>
+    </div>
+
     <footer class="footer"><div class="container footer-inner"><span>© 2026 ShopSmart</span><span>Simple. Utile. Fiable.</span></div></footer>
     <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
     <script src="js/app.js" defer></script>
