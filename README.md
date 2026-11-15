@@ -46,7 +46,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | API Catalogue | ✅ Terminée |
 | API Panier | ✅ Terminée |
 | API Commandes | ✅ Terminée |
-| Frontend | ⏳ À développer |
+| Frontend | ✅ Terminé |
 | Tests automatisés Catalogue, Panier et Commandes | ✅ Terminés |
 | Images Docker Catalogue, Panier et Commandes | ✅ Terminées |
 | Kubernetes et Ingress | ⏳ À développer |
@@ -96,6 +96,15 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - tests unitaires avec PostgreSQL simulé ;
 - image Docker multi-stage avec healthcheck ;
 - documentation dans [`services/commandes/README.md`](services/commandes/README.md).
+
+### Frontend
+
+- trois pages : Catalogue, Panier et Commandes ;
+- interface responsive avec une identité visuelle ShopFlow ;
+- appels API relatifs préparés pour l’Ingress ;
+- ajout au panier, suppression, total et création de commande ;
+- historique des commandes avec statuts ;
+- documentation dans [`frontend/README.md`](frontend/README.md).
 
 ## Principes techniques
 

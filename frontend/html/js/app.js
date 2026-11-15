@@ -1,0 +1,92 @@
+const USER_ID = 'user1';
+
+const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} €`;
+
+function setMessage(id, text, type = '') {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = text;
+  element.className = `message ${type}`;
+}
+
+async function requestJson(url, options = {}) {
+  const response = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || `Erreur HTTP ${response.status}`);
+  return body;
+}
+
+function escapeHtml(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+}
+
+async function updateCartCount() {
+  const badge = document.getElementById('cart-count');
+  if (!badge) return;
+  try {
+    const cart = await requestJson(`/api/panier/cart/${USER_ID}`);
+    badge.textContent = (cart.items || []).reduce((total, item) => total + item.quantity, 0);
+  } catch (_) { badge.textContent = '0'; }
+}
+
+async function loadProducts() {
+  const list = document.getElementById('products-list');
+  if (!list) return;
+  try {
+    const products = await requestJson('/api/catalogue/products');
+    const count = document.getElementById('product-count');
+    if (count) count.textContent = `${products.length} produit${products.length > 1 ? 's' : ''}`;
+    if (!products.length) { list.innerHTML = '<p class="empty-state">Aucun produit disponible actuellement.</p>'; return; }
+    list.innerHTML = products.map((product) => `<article class="product-card"><div class="product-visual">${escapeHtml(product.name.charAt(0))}</div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopFlow')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div></article>`).join('');
+    list.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.productId, button)));
+  } catch (error) { setMessage('catalogue-message', `Catalogue indisponible : ${error.message}`, 'error'); }
+}
+
+async function addToCart(productId, button) {
+  button.disabled = true;
+  try { await requestJson(`/api/panier/cart/${USER_ID}/add`, { method: 'POST', body: JSON.stringify({ productId: Number(productId), quantity: 1 }) }); setMessage('catalogue-message', 'Produit ajouté à votre panier.', 'success'); await updateCartCount(); }
+  catch (error) { setMessage('catalogue-message', `Ajout impossible : ${error.message}`, 'error'); }
+  finally { button.disabled = false; }
+}
+
+async function loadCart() {
+  const container = document.getElementById('cart-items');
+  if (!container) return;
+  try {
+    const cart = await requestJson(`/api/panier/cart/${USER_ID}`);
+    document.getElementById('cart-total').textContent = money(cart.totalAmount);
+    if (!cart.items?.length) { container.innerHTML = '<p class="empty-state">Votre panier est vide. <a href="index.html">Découvrir le catalogue →</a></p>'; document.getElementById('checkout-button').disabled = true; return; }
+    container.innerHTML = cart.items.map((item) => `<article class="cart-item"><div><h3>${escapeHtml(item.name || `Produit #${item.productId}`)}</h3><p>${item.quantity} × ${money(item.unitPrice)}</p></div><button class="remove-button" data-product-id="${item.productId}" type="button">Retirer</button></article>`).join('');
+    container.querySelectorAll('.remove-button').forEach((button) => button.addEventListener('click', () => removeFromCart(button.dataset.productId)));
+  } catch (error) { setMessage('cart-message', `Panier indisponible : ${error.message}`, 'error'); }
+}
+
+async function removeFromCart(productId) {
+  try { await requestJson(`/api/panier/cart/${USER_ID}/remove/${productId}`, { method: 'DELETE' }); await loadCart(); await updateCartCount(); }
+  catch (error) { setMessage('cart-message', `Suppression impossible : ${error.message}`, 'error'); }
+}
+
+async function checkout() {
+  const button = document.getElementById('checkout-button');
+  button.disabled = true;
+  try {
+    const cart = await requestJson(`/api/panier/cart/${USER_ID}`);
+    const order = await requestJson('/api/commandes/orders', { method: 'POST', body: JSON.stringify(cart) });
+    setMessage('cart-message', `Commande #${order.orderId} créée avec succès.`, 'success');
+  } catch (error) { setMessage('cart-message', `Commande indisponible : ${error.message}`, 'error'); }
+  finally { button.disabled = false; }
+}
+
+async function loadHistory() {
+  const list = document.getElementById('orders-list');
+  if (!list) return;
+  try {
+    const orders = await requestJson(`/api/commandes/orders/${USER_ID}`);
+    if (!orders.length) { list.innerHTML = '<p class="empty-state">Aucune commande passée pour le moment.</p>'; return; }
+    list.innerHTML = orders.map((order) => `<article class="order-card"><div class="order-head"><h2>Commande #${escapeHtml(order.orderId)}</h2><span class="status">${escapeHtml(order.status)}</span></div><p class="order-date">${formatDate(order.createdAt)}</p><p class="order-meta">${order.items?.length || 0} article(s) · Total : <strong>${money(order.totalAmount)}</strong></p></article>`).join('');
+  } catch (error) { setMessage('history-message', `Historique indisponible : ${error.message}`, 'error'); }
+}
+
+function formatDate(value) { return value ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : 'Date inconnue'; }
+
+document.addEventListener('DOMContentLoaded', () => { updateCartCount(); loadProducts(); loadCart(); loadHistory(); document.getElementById('checkout-button')?.addEventListener('click', checkout); });

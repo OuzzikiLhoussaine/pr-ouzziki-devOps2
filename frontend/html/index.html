@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ShopFlow — catalogue e-commerce" />
+    <title>ShopFlow — Catalogue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="catalogue">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>Shop<span class="brand-accent">Flow</span></span></a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="active" href="index.html">Catalogue</a>
+        <a href="cart.html">Panier <span id="cart-count" class="nav-count">0</span></a>
+        <a href="history.html">Commandes</a>
+      </nav>
+      <div class="user-chip"><span class="user-avatar">U</span><span>Utilisateur</span></div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <span class="section-kicker">Collection 2026</span>
+          <h1>Des produits pensés pour votre <em>quotidien.</em></h1>
+          <p>Découvrez une sélection d’articles utiles, fiables et livrés avec soin.</p>
+          <a class="button button-dark" href="#products">Explorer le catalogue <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><span class="hero-label">SHOP<br />SMART</span></div>
+      </section>
+
+      <section id="products" class="container products-section">
+        <div class="section-heading"><div><span class="section-kicker">Sélection du moment</span><h2>Nos produits</h2></div><span id="product-count" class="result-count"></span></div>
+        <p id="catalogue-message" class="message" role="status"></p>
+        <section id="products-list" class="product-grid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container footer-inner"><span>© 2026 ShopFlow</span><span>Simple. Utile. Fiable.</span></div></footer>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

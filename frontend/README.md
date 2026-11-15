@@ -1,0 +1,41 @@
+# Frontend ShopFlow
+
+Interface web statique de la plateforme ShopFlow.
+
+## Pages
+
+| Page | Fichier | Fonction |
+|---|---|---|
+| Catalogue | `html/index.html` | Liste des produits et ajout au panier |
+| Panier | `html/cart.html` | Articles, total et passage de commande |
+| Commandes | `html/history.html` | Historique et statut des commandes |
+
+## API utilisées
+
+Les appels utilisent des URLs relatives pour fonctionner derrière l’Ingress Kubernetes :
+
+```text
+/api/catalogue/products
+/api/panier/cart/user1
+/api/commandes/orders
+/api/commandes/orders/user1
+```
+
+L’identifiant `user1` est temporaire, en attendant l’authentification.
+
+## Test local
+
+```bash
+cd frontend/html
+python3 -m http.server 8080
+```
+
+Ouvrir ensuite :
+
+```text
+http://localhost:8080/index.html
+http://localhost:8080/cart.html
+http://localhost:8080/history.html
+```
+
+Le serveur Python permet de vérifier l’interface et la navigation. L’intégration réelle des URLs `/api/...` nécessite l’Ingress ou un proxy inverse local.
