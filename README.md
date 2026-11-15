@@ -51,6 +51,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Images Docker Catalogue, Panier, Commandes et Frontend | ✅ Terminées |
 | Environnement Docker Compose | ✅ Validé |
 | Kubernetes et Ingress | ✅ Manifests créés |
+| Scripts de déploiement Kubernetes | ✅ Terminés |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
 
@@ -191,6 +192,15 @@ kubectl get pods -n shopflow
 ```
 
 Pour un cluster distant, remplacer les images `shopflow/*:dev` par les images publiées dans un registre Docker.
+
+Les scripts automatisés sont disponibles dans [`scripts/`](scripts/) :
+
+```bash
+./scripts/deploy-all.sh
+./scripts/teardown.sh
+```
+
+Le script de déploiement applique les ressources dans l’ordre suivant : namespace, configuration, PostgreSQL, Catalogue, Panier, Commandes, Frontend puis Ingress. Il attend également la disponibilité de chaque Deployment.
 
 ## Workflow Git
 
