@@ -17,6 +17,25 @@ function setMessage(id, text, type = '') {
   element.className = `message ${type}`;
 }
 
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const title = type === 'success' ? 'Commande confirmée' : 'Action impossible';
+  const icon = type === 'success' ? '✓' : '!';
+  toast.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-content"><p class="toast-title">${title}</p><p class="toast-text">${escapeHtml(message)}</p></div><button class="toast-close" type="button" aria-label="Fermer">×</button><span class="toast-progress"></span>`;
+  container.appendChild(toast);
+
+  const remove = () => {
+    toast.style.animation = 'toast-in .2s ease-in reverse forwards';
+    setTimeout(() => toast.remove(), 200);
+  };
+  toast.querySelector('.toast-close').addEventListener('click', remove);
+  setTimeout(remove, 4500);
+}
+
 async function requestJson(url, options = {}) {
   const response = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
   const body = await response.json().catch(() => ({}));
@@ -83,10 +102,10 @@ async function checkout() {
     try {
       await requestJson(`/api/panier/cart/${USER_ID}`, { method: 'DELETE' });
     } catch (clearError) {
-      setMessage('cart-message', `Commande #${order.orderId} créée, mais le panier n’a pas pu être vidé : ${clearError.message}`, 'error');
+      showToast(`Commande #${order.orderId} créée, mais le panier n’a pas pu être vidé : ${clearError.message}`, 'error');
       return;
     }
-    setMessage('cart-message', `Commande #${order.orderId} créée avec succès.`, 'success');
+    showToast(`Commande #${order.orderId} créée avec succès.`);
     await loadCart();
     await updateCartCount();
   } catch (error) { setMessage('cart-message', `Commande indisponible : ${error.message}`, 'error'); }
