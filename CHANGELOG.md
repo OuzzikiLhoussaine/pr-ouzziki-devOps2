@@ -12,11 +12,38 @@ MAJEURE.MINEURE.CORRECTIF
 - **MINEURE** : nouvelle fonctionnalité compatible ;
 - **CORRECTIF** : correction compatible.
 
+## [1.1.0] — 2026-11-15
+
+### Ajouté
+
+- pipelines Jenkins **indépendants par microservice** :
+  `shopflow-catalogue`, `shopflow-panier`, `shopflow-commandes`
+  (`ci/jenkins/pipelines/<service>/Jenkinsfile`), chacun avec son propre
+  cycle de versions et un déploiement limité à son Deployment Kubernetes ;
+- paramètre `SERVICE_VERSION` sur chaque pipeline indépendant pour publier
+  une version explicite d'un microservice (ex : `v2`) sans toucher aux
+  autres ;
+- script `scripts/create-jenkins-jobs.sh` : création/mise à jour des trois
+  jobs via l'API REST (crumb CSRF lié à la session, credential GitHub
+  configuré) ;
+- justification du choix de la **base PostgreSQL partagée** dans la
+  documentation (données faiblement couplées, tables distinctes par
+  service, évolution vers une base par service) ;
+- captures d'écran du scénario d'alerte Nagios : bascule **CRITICAL**
+  (socket timeout) avec notification, puis retour automatique à **OK** ;
+- captures des pipelines indépendants (build Catalogue `v2` SUCCESS,
+  dashboard des 4 jobs) et des pods déployés en `v2`.
+
+### Déployé
+
+- images publiées et déployées via les pipelines indépendants :
+  `ouzziki/catalogue:v2`, `ouzziki/panier:v2`, `ouzziki/commandes:v2`
+  (les pods frontend et PostgreSQL n'ont pas été recréés).
+
 ## [Non publié]
 
 ### À venir
 
-- intégration Jenkins avec un registre Docker ;
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
