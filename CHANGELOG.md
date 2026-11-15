@@ -20,6 +20,15 @@ MAJEURE.MINEURE.CORRECTIF
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
+## [0.2.1] — 2026-11-15
+
+### Ajouté
+
+- contrat d’API complet versionné `0.2.0` ;
+- workflow Git documenté avec les branches `dev` et `feature/*` ;
+- guide de contribution et checklist Pull Request ;
+- intégration du contrat d’API dans `main` via Pull Request #1.
+
 ## [0.2.0] — 2026-11-15
 
 ### Ajouté
@@ -49,6 +58,7 @@ MAJEURE.MINEURE.CORRECTIF
 - configuration Nagios et checks HTTP ;
 - documentation d’architecture et contrats d’API.
 
-[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.0...HEAD
+[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.1
 [0.2.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.0
 [0.1.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.1.0

@@ -2,7 +2,7 @@
 
 Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
-Version actuelle : **0.2.0** — version validée sur Minikube.
+Version actuelle : **0.2.1** — contrat d’API et workflow Git intégrés.
 
 ## Sécurité des dépendances
 
