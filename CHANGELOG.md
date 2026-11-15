@@ -16,6 +16,7 @@ MAJEURE.MINEURE.CORRECTIF
 
 ### À venir
 
+- validation des routes Ingress avec `minikube tunnel` ;
 - déploiement et validation sur Minikube ;
 - intégration Jenkins avec un registre Docker ;
 - authentification utilisateur ;

@@ -20,7 +20,40 @@ Les dépendances runtime des trois services passent `npm audit --omit=dev` sans 
 | Validation syntaxique YAML | ✅ 8 manifests valides |
 | Tag Git | ✅ `v0.1.0` publié |
 
-La validation de déploiement Kubernetes sur Minikube reste à effectuer sur un cluster correctement configuré.
+Le déploiement Kubernetes sur Minikube est validé. La validation externe des routes Ingress nécessite encore l’exécution de `minikube tunnel` avec le driver Docker.
+
+## Validation Minikube
+
+Le cluster Minikube a été démarré avec :
+
+```bash
+minikube start --driver=docker
+minikube addons enable ingress
+minikube addons enable metrics-server
+```
+
+Le script `./scripts/deploy-all.sh` a été exécuté avec succès. Les cinq Pods sont `Running` et les Deployments Catalogue, Panier, Commandes et Frontend sont disponibles.
+
+Avec le driver Docker, ouvrir un second terminal et lancer le tunnel pour exposer l’Ingress vers la machine hôte :
+
+```bash
+minikube tunnel
+```
+
+Puis récupérer l’adresse de l’Ingress :
+
+```bash
+kubectl get ingress shopflow -n shopflow
+```
+
+Tester les routes :
+
+```bash
+curl http://<INGRESS-IP>/api/catalogue/products
+curl http://<INGRESS-IP>/api/panier/cart/user1
+curl http://<INGRESS-IP>/api/commandes/orders/user1
+curl http://<INGRESS-IP>/
+```
 
 ShopFlow est une plateforme e-commerce composée de microservices indépendants, d’un frontend web, d’une base de données et d’une chaîne CI/CD. Ce dépôt utilise une organisation **monorepo** afin de faciliter le développement, les tests et le déploiement d’un projet réalisé individuellement.
 
