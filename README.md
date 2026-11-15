@@ -47,7 +47,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | API Panier | ✅ Terminée |
 | API Commandes | ⏳ À développer |
 | Frontend | ⏳ À développer |
-| Tests automatisés Catalogue | ✅ Terminés |
+| Tests automatisés Catalogue et Panier | ✅ Terminés |
 | Image Docker Catalogue | ✅ Terminée |
 | Kubernetes et Ingress | ⏳ À développer |
 | CI/CD Jenkins | ⏳ À développer |
@@ -82,6 +82,7 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - validation des identifiants, produits et quantités ;
 - communication avec le Catalogue via `CATALOGUE_URL` ;
 - stockage temporaire en mémoire ;
+- tests unitaires avec Catalogue simulé ;
 - contrat et commandes de lancement dans [`services/panier/README.md`](services/panier/README.md).
 
 ## Principes techniques

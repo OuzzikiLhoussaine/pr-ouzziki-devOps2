@@ -59,3 +59,14 @@ npm start
 ```
 
 Le service est disponible sur `http://localhost:3001`.
+
+## Tests
+
+Les tests utilisent un faux service Catalogue. Aucun autre service n’est nécessaire :
+
+```bash
+npm test
+npm run test:coverage
+```
+
+Les scénarios testés couvrent le panier vide, l’ajout et l’incrément d’un produit, les validations, les erreurs du Catalogue et la suppression d’articles.
