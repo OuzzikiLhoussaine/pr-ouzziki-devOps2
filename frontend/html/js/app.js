@@ -1,4 +1,12 @@
 const USER_ID = 'user1';
+const PRODUCT_IMAGES = {
+  1: 'images/laptop-pro-14.svg',
+  2: 'images/headphones-nova.svg',
+  3: 'images/usb-c-hub.svg',
+  4: 'images/smartwatch-pulse.svg',
+  5: 'images/backpack-urban.svg',
+  6: 'images/keyboard-mech.svg',
+};
 
 const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} €`;
 
@@ -37,7 +45,7 @@ async function loadProducts() {
     const count = document.getElementById('product-count');
     if (count) count.textContent = `${products.length} produit${products.length > 1 ? 's' : ''}`;
     if (!products.length) { list.innerHTML = '<p class="empty-state">Aucun produit disponible actuellement.</p>'; return; }
-    list.innerHTML = products.map((product) => `<article class="product-card"><div class="product-visual">${escapeHtml(product.name.charAt(0))}</div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopFlow')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div></article>`).join('');
+    list.innerHTML = products.map((product) => `<article class="product-card"><div class="product-visual"><img src="${PRODUCT_IMAGES[product.id] || 'images/laptop-pro-14.svg'}" alt="${escapeHtml(product.name)}" loading="lazy" /></div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopSmart')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div></article>`).join('');
     list.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.productId, button)));
   } catch (error) { setMessage('catalogue-message', `Catalogue indisponible : ${error.message}`, 'error'); }
 }

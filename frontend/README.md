@@ -1,6 +1,8 @@
-# Frontend ShopFlow
+# Frontend ShopSmart
 
-Interface web statique de la plateforme ShopFlow.
+Interface web statique de la plateforme ShopSmart.
+
+L’identité visuelle publique du site est **ShopSmart**. Le nom technique du projet et des images Docker reste `shopflow` pour conserver la compatibilité avec Docker Compose, Kubernetes et Jenkins.
 
 ## Pages
 
@@ -9,6 +11,19 @@ Interface web statique de la plateforme ShopFlow.
 | Catalogue | `html/index.html` | Liste des produits et ajout au panier |
 | Panier | `html/cart.html` | Articles, total et passage de commande |
 | Commandes | `html/history.html` | Historique et statut des commandes |
+
+## Catalogue visuel
+
+Le catalogue contient six produits avec des illustrations SVG locales dans `html/images/` :
+
+- Laptop Pro 14 ;
+- Casque audio Nova ;
+- Hub USB-C ;
+- Montre connectée Pulse ;
+- Sac à dos Urban ;
+- Clavier mécanique Air.
+
+Les illustrations sont légères, versionnées avec le frontend et ne dépendent d’aucun service d’images externe.
 
 ## API utilisées
 
