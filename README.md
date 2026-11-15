@@ -2,7 +2,7 @@
 
 Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
-Version actuelle : **0.2.2** — monitoring Nagios intégré.
+Version actuelle : **0.2.3** — CI/CD Jenkins et déploiement Kubernetes validés.
 
 ## Sécurité des dépendances
 
@@ -19,6 +19,8 @@ Les dépendances runtime des trois services passent `npm audit --omit=dev` sans 
 | Smoke tests via Nginx | ✅ Catalogue, Panier et Commandes accessibles |
 | Validation syntaxique YAML | ✅ 8 manifests valides |
 | Tag Git | ✅ `v0.1.0` publié |
+
+Le pipeline Jenkins a été exécuté avec succès jusqu’au déploiement Kubernetes : build `#8`, tag d’image `v8`, publication Docker Hub et rollouts Kubernetes validés.
 
 Le déploiement Kubernetes sur Minikube est validé. La validation externe des routes Ingress nécessite encore l’exécution de `minikube tunnel` avec le driver Docker.
 

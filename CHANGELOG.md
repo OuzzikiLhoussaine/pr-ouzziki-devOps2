@@ -20,6 +20,18 @@ MAJEURE.MINEURE.CORRECTIF
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
+## [0.2.3] — 2026-11-15
+
+### Ajouté
+
+- image Jenkins avec Node.js, npm, Docker, Docker Compose et kubectl ;
+- accès Jenkins au socket Docker ;
+- accès Jenkins au cluster Minikube ;
+- validation du pipeline complet jusqu’au déploiement Kubernetes ;
+- publication des images Docker Hub depuis Jenkins ;
+- validation des rollouts Catalogue, Panier, Commandes et Frontend ;
+- validation du paramètre `IMAGE_NAMESPACE`.
+
 ## [0.2.2] — 2026-11-15
 
 ### Ajouté
@@ -68,7 +80,8 @@ MAJEURE.MINEURE.CORRECTIF
 - configuration Nagios et checks HTTP ;
 - documentation d’architecture et contrats d’API.
 
-[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.2...HEAD
+[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.3
 [0.2.2]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.2
 [0.2.1]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.1
 [0.2.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.0
