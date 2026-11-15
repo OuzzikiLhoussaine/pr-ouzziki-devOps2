@@ -52,6 +52,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Environnement Docker Compose | ✅ Validé |
 | Kubernetes et Ingress | ✅ Manifests créés |
 | Scripts de déploiement Kubernetes | ✅ Terminés |
+| Pipeline Jenkins monorepo | ✅ Créé |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
 
@@ -201,6 +202,12 @@ Les scripts automatisés sont disponibles dans [`scripts/`](scripts/) :
 ```
 
 Le script de déploiement applique les ressources dans l’ordre suivant : namespace, configuration, PostgreSQL, Catalogue, Panier, Commandes, Frontend puis Ingress. Il attend également la disponibilité de chaque Deployment.
+
+## CI/CD Jenkins
+
+Le pipeline unique [`Jenkinsfile`](Jenkinsfile) teste les trois APIs, valide le frontend, construit les quatre images Docker et permet de publier ou déployer avec des paramètres Jenkins.
+
+La configuration et les prérequis sont documentés dans [`ci/README.md`](ci/README.md).
 
 ## Workflow Git
 
