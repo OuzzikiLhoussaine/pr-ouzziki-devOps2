@@ -240,6 +240,25 @@ JENKINS_PASSWORD=xxxx ./scripts/create-jenkins-jobs.sh
 Le pipeline monorepo reste disponible comme vue globale (services + frontend
 en une seule exécution).
 
+#### Résultats
+
+Le build #5 du pipeline Catalogue s'est terminé en `SUCCESS` : tests verts
+(9/9), image `ouzziki/catalogue:v2` construite, publiée sur Docker Hub et
+déployée sur Kubernetes via son Deployment seul.
+
+![Pipeline Catalogue v2 SUCCESS](screenshots/20-jenkins-catalogue-v2.png)
+
+Les trois jobs indépendants sont visibles à côté du pipeline monorepo :
+
+![Jobs Jenkins indépendants](screenshots/22-jenkins-jobs-independants.png)
+
+Chaque pipeline a déployé **son** service uniquement : le Catalogue, le
+Panier et les Commandes tournent chacun sur leur image `v2` produite par
+leur propre pipeline, tandis que le frontend et PostgreSQL n'ont pas été
+recréés.
+
+![Pods déployés en v2 par pipelines indépendants](screenshots/21-pods-v2-pipelines-independants.png)
+
 ---
 
 ## 9. Publication Docker Hub
