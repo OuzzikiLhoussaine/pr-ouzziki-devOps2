@@ -75,24 +75,7 @@ pr-ouzziki-devOps2/
 
 ### Architecture logique
 
-```text
-                    ┌─────────────────────────────┐
-   Navigateur ────▶ │   Nginx / Ingress (front)   │
-                    └──────────────┬──────────────┘
-                                   │ /api/*
-              ┌────────────────────┼────────────────────┐
-              ▼                    ▼                    ▼
-       ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
-       │  catalogue  │      │    panier   │      │  commandes  │
-       │   :3000     │      │    :3001    │      │    :3002    │
-       └──────┬──────┘      └──────┬──────┘      └──────┬──────┘
-              └────────────────────┼────────────────────┘
-                                   ▼
-                            ┌─────────────┐
-                            │  PostgreSQL │
-                            │   :5432     │
-                            └─────────────┘
-```
+![Architecture logique](images/logical-architecture.svg)
 
 Chaque service expose un endpoint `/health` utilisé par la supervision et les
 tests de conteneur.
