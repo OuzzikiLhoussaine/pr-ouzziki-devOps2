@@ -308,6 +308,8 @@ git push origin v1.0.0
 
 La configuration Nagios surveille les quatre composants avec leurs endpoints de santé. Les fichiers et la procédure de test sont documentés dans [`monitoring/README.md`](monitoring/README.md).
 
+Nagios peut être lancé avec le fichier [`monitoring/nagios/docker-compose.yml`](monitoring/nagios/docker-compose.yml) sur le réseau Docker ShopFlow.
+
 ## Workflow Git
 
 ```text

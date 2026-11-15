@@ -18,25 +18,47 @@ Les configurations sont dans `monitoring/nagios/conf.d/` :
 - `contacts.cfg` : contact et règles de notification ;
 - `notification-commands.cfg` : commandes email.
 
-## Démarrage avec Docker
+## Démarrage avec Docker Compose
 
-Lancer Nagios sur le même réseau Docker que ShopFlow :
+Lancer d’abord l’environnement ShopFlow :
 
 ```bash
-docker run -d --name shopflow-nagios \
-  --network shopflow_shopflow \
-  -p 8082:80 \
-  -v "$(pwd)/monitoring/nagios/conf.d:/opt/nagios/etc/objects:ro" \
-  jasonrivers/nagios:latest
+docker compose up -d
 ```
 
-L’interface est ensuite disponible sur :
+Puis démarrer Nagios sur le même réseau Docker :
+
+```bash
+docker compose -f monitoring/nagios/docker-compose.yml up -d
+```
+
+L’interface est disponible sur :
 
 ```text
 http://localhost:8082/nagios
 ```
 
-Le chemin de montage peut dépendre de l’image Nagios utilisée. Vérifier la documentation de l’image et valider la configuration avant la mise en production.
+Identifiants locaux par défaut de l’image :
+
+```text
+Utilisateur : nagiosadmin
+Mot de passe : nagios
+```
+
+Changer le mot de passe avant toute utilisation réelle :
+
+```bash
+NAGIOSADMIN_PASSWORD='un-mot-de-passe-fort' \
+  docker compose -f monitoring/nagios/docker-compose.yml up -d
+```
+
+Le port peut être modifié :
+
+```bash
+NAGIOS_PORT=8083 docker compose -f monitoring/nagios/docker-compose.yml up -d
+```
+
+Le chemin de montage est prévu pour l’image `jasonrivers/nagios`. Vérifier la configuration dans les logs après le premier démarrage.
 
 ## Procédure de test d’alerte
 
