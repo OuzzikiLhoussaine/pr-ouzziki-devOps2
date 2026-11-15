@@ -52,6 +52,25 @@ npm run test:coverage
 
 Les scénarios testés couvrent la création valide, la validation des données, le rollback d’une transaction, l’historique, l’absence de commandes et les erreurs de base de données.
 
+## Docker
+
+Construire l’image depuis ce dossier :
+
+```bash
+docker build -t shopflow/commandes:dev .
+```
+
+Lancer le service :
+
+```bash
+docker run --rm --name shopflow-commandes \
+  -e DATABASE_URL=postgresql://shopflow:shopflow@host.docker.internal:5433/shopflow \
+  -p 3002:3002 \
+  shopflow/commandes:dev
+```
+
+Le conteneur expose le port `3002` et possède un healthcheck sur `GET /health`.
+
 ## Variables d’environnement
 
 | Variable | Description | Valeur par défaut |

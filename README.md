@@ -48,7 +48,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | API Commandes | ✅ Terminée |
 | Frontend | ⏳ À développer |
 | Tests automatisés Catalogue, Panier et Commandes | ✅ Terminés |
-| Images Docker Catalogue et Panier | ✅ Terminées |
+| Images Docker Catalogue, Panier et Commandes | ✅ Terminées |
 | Kubernetes et Ingress | ⏳ À développer |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
@@ -94,6 +94,7 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - schéma PostgreSQL avec relation entre `orders` et `order_items` ;
 - création transactionnelle de la commande et de ses articles ;
 - tests unitaires avec PostgreSQL simulé ;
+- image Docker multi-stage avec healthcheck ;
 - documentation dans [`services/commandes/README.md`](services/commandes/README.md).
 
 ## Principes techniques
