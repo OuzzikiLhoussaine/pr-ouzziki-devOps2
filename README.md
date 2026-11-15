@@ -4,6 +4,10 @@ Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
 Version actuelle : **0.1.0** — première version intégrée.
 
+## Sécurité des dépendances
+
+Les dépendances runtime des trois services passent `npm audit --omit=dev` sans vulnérabilité. Les alertes faibles restantes concernent uniquement Jest et ses outils de développement ; elles sont documentées dans [`SECURITY.md`](SECURITY.md).
+
 ## Audit de la version 0.1.0
 
 | Vérification | Résultat |
