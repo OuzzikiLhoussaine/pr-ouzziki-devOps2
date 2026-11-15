@@ -107,6 +107,8 @@ shopflow/
 
 Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs/architecture.md).
 
+Les formats des requêtes, réponses et erreurs sont centralisés dans [`docs/api-contract.md`](docs/api-contract.md), version `0.2.0`.
+
 ## État du projet
 
 | Domaine | État |
