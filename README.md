@@ -50,7 +50,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Tests automatisés Catalogue, Panier et Commandes | ✅ Terminés |
 | Images Docker Catalogue, Panier, Commandes et Frontend | ✅ Terminées |
 | Environnement Docker Compose | ✅ Validé |
-| Kubernetes et Ingress | ⏳ À développer |
+| Kubernetes et Ingress | ✅ Manifests créés |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
 
@@ -169,6 +169,28 @@ docker compose down -v
 ```
 
 L’environnement Compose a été validé avec les flux suivants : catalogue, ajout au panier, consultation du panier, création d’une commande et consultation de l’historique.
+
+## Kubernetes
+
+Les manifests Kubernetes sont disponibles dans [`infra/kubernetes/`](infra/kubernetes/). Ils contiennent PostgreSQL, les quatre services, les probes HTTP et l’Ingress.
+
+Les images `shopflow/*:dev` doivent être disponibles dans le cluster. Avec Minikube, elles peuvent être construites directement dans l’environnement Docker de Minikube :
+
+```bash
+eval $(minikube docker-env)
+docker compose build
+kubectl apply -f infra/kubernetes/namespace.yaml
+kubectl apply -f infra/kubernetes/config.yaml
+kubectl apply -f infra/kubernetes/postgres.yaml
+kubectl apply -f infra/kubernetes/catalogue.yaml
+kubectl apply -f infra/kubernetes/panier.yaml
+kubectl apply -f infra/kubernetes/commandes.yaml
+kubectl apply -f infra/kubernetes/frontend.yaml
+kubectl apply -f infra/kubernetes/ingress.yaml
+kubectl get pods -n shopflow
+```
+
+Pour un cluster distant, remplacer les images `shopflow/*:dev` par les images publiées dans un registre Docker.
 
 ## Workflow Git
 
