@@ -4,6 +4,13 @@ Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
 Version actuelle : **0.2.4** — ShopSmart et catalogue enrichi validés.
 
+## Documentation
+
+- 📄 **Rapport final du projet** : [`docs/final-report.md`](docs/final-report.md) — architecture, tests, pipeline Jenkins, Kubernetes, Nagios, versions et gouvernance, avec 18 captures d'écran.
+- 🔌 Contrat d'API : [`docs/api-contract.md`](docs/api-contract.md)
+- 🖼️ Sources des images : [`frontend/ATTRIBUTIONS.md`](frontend/ATTRIBUTIONS.md)
+- 🔐 Notes de sécurité : [`SECURITY.md`](SECURITY.md)
+
 ## Sécurité des dépendances
 
 Les dépendances runtime des trois services passent `npm audit --omit=dev` sans vulnérabilité. Les alertes faibles restantes concernent uniquement Jest et ses outils de développement ; elles sont documentées dans [`SECURITY.md`](SECURITY.md).
