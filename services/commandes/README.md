@@ -41,6 +41,17 @@ Une commande valide retourne `201` avec le statut initial `pending` :
 
 La création utilise une transaction PostgreSQL : la commande et ses articles sont enregistrés ensemble ou annulés ensemble.
 
+## Tests
+
+Les tests simulent PostgreSQL et ne nécessitent aucune base réelle :
+
+```bash
+npm test
+npm run test:coverage
+```
+
+Les scénarios testés couvrent la création valide, la validation des données, le rollback d’une transaction, l’historique, l’absence de commandes et les erreurs de base de données.
+
 ## Variables d’environnement
 
 | Variable | Description | Valeur par défaut |

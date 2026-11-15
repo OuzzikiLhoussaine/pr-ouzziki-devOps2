@@ -46,9 +46,10 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: validationError });
   }
 
-  const client = await pool.connect();
+  let client;
 
   try {
+    client = await pool.connect();
     await client.query('BEGIN');
 
     const orderResult = await client.query(`
@@ -74,11 +75,13 @@ router.post('/', async (req, res) => {
       createdAt: order.created_at,
     });
   } catch (error) {
-    await client.query('ROLLBACK');
+    if (client) {
+      await client.query('ROLLBACK');
+    }
     console.error('Unable to create order:', error.message);
     return res.status(500).json({ error: 'Unable to create order' });
   } finally {
-    client.release();
+    client?.release();
   }
 });
 
