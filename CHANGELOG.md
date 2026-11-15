@@ -1,0 +1,43 @@
+# Changelog
+
+Toutes les modifications importantes du projet ShopFlow sont documentées dans ce fichier.
+
+Le projet suit le versioning sémantique :
+
+```text
+MAJEURE.MINEURE.CORRECTIF
+```
+
+- **MAJEURE** : changement incompatible ;
+- **MINEURE** : nouvelle fonctionnalité compatible ;
+- **CORRECTIF** : correction compatible.
+
+## [Non publié]
+
+### À venir
+
+- déploiement et validation sur Minikube ;
+- intégration Jenkins avec un registre Docker ;
+- authentification utilisateur ;
+- remplacement éventuel du stockage mémoire du Panier par Redis.
+
+## [0.1.0] — 2026-11-15
+
+### Ajouté
+
+- structure monorepo ShopFlow ;
+- API Catalogue avec PostgreSQL ;
+- API Panier avec communication vers le Catalogue ;
+- API Commandes avec transactions PostgreSQL ;
+- frontend responsive Catalogue, Panier et Commandes ;
+- tests Jest/Supertest des trois services ;
+- images Docker multi-stage ;
+- environnement Docker Compose complet ;
+- manifests Kubernetes et Ingress ;
+- scripts de déploiement et de suppression Kubernetes ;
+- pipeline Jenkins monorepo ;
+- configuration Nagios et checks HTTP ;
+- documentation d’architecture et contrats d’API.
+
+[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.1.0

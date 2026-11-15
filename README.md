@@ -2,6 +2,8 @@
 
 Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
+Version actuelle : **0.1.0** — première version intégrée.
+
 ShopFlow est une plateforme e-commerce composée de microservices indépendants, d’un frontend web, d’une base de données et d’une chaîne CI/CD. Ce dépôt utilise une organisation **monorepo** afin de faciliter le développement, les tests et le déploiement d’un projet réalisé individuellement.
 
 ## Objectifs
@@ -209,6 +211,28 @@ Le script de déploiement applique les ressources dans l’ordre suivant : names
 Le pipeline unique [`Jenkinsfile`](Jenkinsfile) teste les trois APIs, valide le frontend, construit les quatre images Docker et permet de publier ou déployer avec des paramètres Jenkins.
 
 La configuration et les prérequis sont documentés dans [`ci/README.md`](ci/README.md).
+
+## Versioning et releases
+
+Le projet suit le versioning sémantique :
+
+```text
+vMAJEURE.MINEURE.CORRECTIF
+```
+
+Exemples :
+
+- `v1.0.0` : première version stable ;
+- `v1.1.0` : nouvelle fonctionnalité compatible ;
+- `v1.1.1` : correction de bug ;
+- `v2.0.0` : changement incompatible.
+
+Les modifications sont documentées dans [`CHANGELOG.md`](CHANGELOG.md). Pour créer une release :
+
+```bash
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
+```
 
 ## Monitoring
 
