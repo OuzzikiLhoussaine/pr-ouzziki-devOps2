@@ -70,3 +70,22 @@ npm run test:coverage
 ```
 
 Les scénarios testés couvrent le panier vide, l’ajout et l’incrément d’un produit, les validations, les erreurs du Catalogue et la suppression d’articles.
+
+## Docker
+
+Construire l’image depuis ce dossier :
+
+```bash
+docker build -t shopflow/panier:dev .
+```
+
+Lancer le service :
+
+```bash
+docker run --rm --name shopflow-panier \
+  -e CATALOGUE_URL=http://host.docker.internal:3000 \
+  -p 3001:3001 \
+  shopflow/panier:dev
+```
+
+Le conteneur expose le port `3001` et possède un healthcheck sur `GET /health`.
