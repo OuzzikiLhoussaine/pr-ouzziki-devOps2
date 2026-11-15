@@ -352,6 +352,17 @@ affichés par Nagios.
 
 ![Dashboard Nagios](docs/screenshots/17-nagios-dashboard.png)
 
+### Déclenchement d'alertes en cas d'anomalie
+
+Le scénario d'anomalie a été démontré en direct : à l'arrêt puis au gel du
+conteneur Catalogue, Nagios détecte la perte du service et bascule en état
+**CRITICAL** (socket timeout), puis notifie le contact configuré, avant un
+retour automatique à **OK** une fois le service rétabli :
+
+![Alerte Nagios CRITICAL](docs/screenshots/23-nagios-alerte-critical.png)
+
+![Retour à l'état normal](docs/screenshots/24-nagios-retour-ok.png)
+
 La configuration (hôtes, services, contacts, commandes de notification) vit
 dans `monitoring/nagios/conf.d/` et est montée dans le conteneur Nagios,
 relié au réseau Compose de la plateforme.
