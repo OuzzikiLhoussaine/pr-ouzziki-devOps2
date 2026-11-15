@@ -45,7 +45,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Architecture et documentation | ✅ Initialisées |
 | API Catalogue | ✅ Terminée |
 | API Panier | ✅ Terminée |
-| API Commandes | ⏳ À développer |
+| API Commandes | ✅ Terminée |
 | Frontend | ⏳ À développer |
 | Tests automatisés Catalogue et Panier | ✅ Terminés |
 | Images Docker Catalogue et Panier | ✅ Terminées |
@@ -85,6 +85,15 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - tests unitaires avec Catalogue simulé ;
 - image Docker multi-stage avec healthcheck ;
 - contrat et commandes de lancement dans [`services/panier/README.md`](services/panier/README.md).
+
+### Service Commandes
+
+- création de commandes avec validation du payload ;
+- statut initial `pending` ;
+- historique des commandes par utilisateur ;
+- schéma PostgreSQL avec relation entre `orders` et `order_items` ;
+- création transactionnelle de la commande et de ses articles ;
+- documentation dans [`services/commandes/README.md`](services/commandes/README.md).
 
 ## Principes techniques
 

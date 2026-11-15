@@ -1,0 +1,143 @@
+const express = require('express');
+const pool = require('../db');
+
+const router = express.Router();
+const VALID_STATUSES = new Set(['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']);
+
+function isValidUserId(userId) {
+  return typeof userId === 'string' && userId.trim().length > 0;
+}
+
+function validateOrder(body) {
+  if (!body || !isValidUserId(body.userId)) {
+    return 'userId is required';
+  }
+
+  if (!Array.isArray(body.items) || body.items.length === 0) {
+    return 'items must contain at least one item';
+  }
+
+  if (typeof body.totalAmount !== 'number' || !Number.isFinite(body.totalAmount) || body.totalAmount < 0) {
+    return 'totalAmount must be a non-negative number';
+  }
+
+  for (const item of body.items) {
+    if (!Number.isInteger(item.productId) || item.productId <= 0) {
+      return 'each productId must be a positive integer';
+    }
+    if (typeof item.name !== 'string' || item.name.trim().length === 0) {
+      return 'each item name is required';
+    }
+    if (!Number.isInteger(item.quantity) || item.quantity < 1) {
+      return 'each quantity must be a positive integer';
+    }
+    if (typeof item.unitPrice !== 'number' || !Number.isFinite(item.unitPrice) || item.unitPrice < 0) {
+      return 'each unitPrice must be a non-negative number';
+    }
+  }
+
+  return null;
+}
+
+router.post('/', async (req, res) => {
+  const validationError = validateOrder(req.body);
+
+  if (validationError) {
+    return res.status(400).json({ error: validationError });
+  }
+
+  const client = await pool.connect();
+
+  try {
+    await client.query('BEGIN');
+
+    const orderResult = await client.query(`
+      INSERT INTO orders (user_id, total_amount, status)
+      VALUES ($1, $2, 'pending')
+      RETURNING id, status, created_at
+    `, [req.body.userId, req.body.totalAmount]);
+
+    const order = orderResult.rows[0];
+
+    for (const item of req.body.items) {
+      await client.query(`
+        INSERT INTO order_items (order_id, product_id, name, quantity, unit_price)
+        VALUES ($1, $2, $3, $4, $5)
+      `, [order.id, item.productId, item.name, item.quantity, item.unitPrice]);
+    }
+
+    await client.query('COMMIT');
+
+    return res.status(201).json({
+      orderId: order.id,
+      status: order.status,
+      createdAt: order.created_at,
+    });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    console.error('Unable to create order:', error.message);
+    return res.status(500).json({ error: 'Unable to create order' });
+  } finally {
+    client.release();
+  }
+});
+
+router.get('/:userId', async (req, res) => {
+  const { userId } = req.params;
+
+  if (!isValidUserId(userId)) {
+    return res.status(400).json({ error: 'userId is required' });
+  }
+
+  try {
+    const result = await pool.query(`
+      SELECT
+        o.id AS order_id,
+        o.total_amount,
+        o.status,
+        o.created_at,
+        oi.product_id,
+        oi.name,
+        oi.quantity,
+        oi.unit_price
+      FROM orders o
+      LEFT JOIN order_items oi ON oi.order_id = o.id
+      WHERE o.user_id = $1
+      ORDER BY o.created_at DESC, oi.id ASC
+    `, [userId]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'No orders found for this user' });
+    }
+
+    const orders = new Map();
+
+    for (const row of result.rows) {
+      if (!orders.has(row.order_id)) {
+        orders.set(row.order_id, {
+          orderId: row.order_id,
+          items: [],
+          totalAmount: Number(row.total_amount),
+          status: row.status,
+          createdAt: row.created_at,
+        });
+      }
+
+      if (row.product_id !== null) {
+        orders.get(row.order_id).items.push({
+          productId: row.product_id,
+          name: row.name,
+          quantity: row.quantity,
+          unitPrice: Number(row.unit_price),
+        });
+      }
+    }
+
+    return res.status(200).json([...orders.values()]);
+  } catch (error) {
+    console.error('Unable to fetch order history:', error.message);
+    return res.status(500).json({ error: 'Unable to retrieve order history' });
+  }
+});
+
+module.exports = { router, validateOrder, VALID_STATUSES };

@@ -1,0 +1,61 @@
+# Service Commandes
+
+Service responsable de la création et de l’historique des commandes.
+
+## Routes
+
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/health` | Vérification de disponibilité |
+| `POST` | `/orders` | Création d’une commande |
+| `GET` | `/orders/:userId` | Historique d’un utilisateur |
+
+## Création d’une commande
+
+Requête `POST /orders` :
+
+```json
+{
+  "userId": "user1",
+  "items": [
+    {
+      "productId": 1,
+      "name": "Laptop Pro 14",
+      "quantity": 1,
+      "unitPrice": 1299.99
+    }
+  ],
+  "totalAmount": 1299.99
+}
+```
+
+Une commande valide retourne `201` avec le statut initial `pending` :
+
+```json
+{
+  "orderId": 1,
+  "status": "pending",
+  "createdAt": "2026-01-20T09:00:00.000Z"
+}
+```
+
+La création utilise une transaction PostgreSQL : la commande et ses articles sont enregistrés ensemble ou annulés ensemble.
+
+## Variables d’environnement
+
+| Variable | Description | Valeur par défaut |
+|---|---|---|
+| `PORT` | Port HTTP du service | `3002` |
+| `DATABASE_URL` | URL PostgreSQL | Voir `.env.example` |
+| `DB_POOL_SIZE` | Taille maximale du pool PostgreSQL | `10` |
+| `CATALOGUE_URL` | URL interne du Catalogue | `http://localhost:3000` |
+| `PANIER_URL` | URL interne du Panier | `http://localhost:3001` |
+
+## Installation et lancement
+
+```bash
+cd services/commandes
+npm install
+cp .env.example .env
+npm start
+```
