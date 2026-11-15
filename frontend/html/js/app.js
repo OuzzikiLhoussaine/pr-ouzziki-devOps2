@@ -8,7 +8,7 @@ const PRODUCT_IMAGES = {
   6: 'images/keyboard-mech.svg',
 };
 
-const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} €`;
+const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} MAD`;
 
 function setMessage(id, text, type = '') {
   const element = document.getElementById(id);
