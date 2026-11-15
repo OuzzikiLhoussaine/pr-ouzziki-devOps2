@@ -25,8 +25,7 @@
 12. [Gestion des versions](#12-gestion-des-versions)
 13. [Gouvernance du dépôt](#13-gouvernance-du-dépôt)
 14. [Sécurité](#14-sécurité)
-15. [Difficultés rencontrées et solutions](#15-difficultés-rencontrées-et-solutions)
-16. [Conclusion et perspectives](#16-conclusion-et-perspectives)
+15. [Conclusion et perspectives](#15-conclusion-et-perspectives)
 
 ---
 
@@ -346,20 +345,7 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
 
 ---
 
-## 15. Difficultés rencontrées et solutions
-
-| Difficulté | Solution apportée |
-|---|---|
-| Push Jenkins refusé (exit 125) | Validation stricte de `IMAGE_NAMESPACE` dans le Jenkinsfile |
-| Pipeline sans outils K8s/Docker | Image Jenkins personnalisée `shopflow/jenkins:tools` avec Node, Docker CLI, Compose, kubectl |
-| Image Minikube périmée après rebuild | Tag unique par build + `minikube image load` + `kubectl set image` |
-| Nagios ne chargeait pas les services ShopSmart | Ajout de `cfg_dir=/opt/nagios/etc/objects/shopflow` dans `nagios.cfg` puis validation `nagios -v` |
-| Panier non vidé après commande | Nouvelle route `DELETE /api/panier/cart/:userId` + appel depuis le checkout + tests dédiés |
-| Vulnérabilités npm dev-only | Non-correction forcée (risque de breaking change) ; documentation dans `SECURITY.md` |
-
----
-
-## 16. Conclusion et perspectives
+## 15. Conclusion et perspectives
 
 Le projet atteint son objectif : une plateforme e-commerce microservices
 **fonctionnelle de bout en bout**, équipée d'une chaîne DevOps complète —
