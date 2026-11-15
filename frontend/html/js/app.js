@@ -7,6 +7,7 @@ const PRODUCT_IMAGES = {
   5: 'images/backpack-urban.jpg',
   6: 'images/keyboard-mech.jpg',
 };
+let catalogueProducts = [];
 
 const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} MAD`;
 
@@ -60,10 +61,16 @@ async function loadProducts() {
   const list = document.getElementById('products-list');
   if (!list) return;
   try {
-    const products = await requestJson('/api/catalogue/products');
+    catalogueProducts = await requestJson('/api/catalogue/products');
+    renderProducts(catalogueProducts);
+  } catch (error) { setMessage('catalogue-message', `Catalogue indisponible : ${error.message}`, 'error'); }
+}
+
+function renderProducts(products) {
+    const list = document.getElementById('products-list');
     const count = document.getElementById('product-count');
-    if (count) count.textContent = `${products.length} produit${products.length > 1 ? 's' : ''}`;
-    if (!products.length) { list.innerHTML = '<p class="empty-state">Aucun produit disponible actuellement.</p>'; return; }
+    if (count) count.textContent = `${products.length} résultat${products.length > 1 ? 's' : ''}`;
+    if (!products.length) { list.innerHTML = '<p class="empty-state">Aucun produit ne correspond à votre recherche.</p>'; return; }
     list.innerHTML = products.map((product) => `<article class="product-card" data-product-id="${product.id}" tabindex="0" role="button" aria-label="Voir le détail de ${escapeHtml(product.name)}"><div class="product-visual"><img src="${PRODUCT_IMAGES[product.id] || 'images/laptop-pro-14.jpg'}" alt="${escapeHtml(product.name)}" loading="lazy" /></div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || 'Produit ShopSmart')}</p><div class="product-bottom"><div><div class="price">${money(product.price)}</div><span class="stock">${product.stock} disponible${product.stock > 1 ? 's' : ''}</span></div><button class="add-button" data-product-id="${product.id}" aria-label="Ajouter ${escapeHtml(product.name)}" type="button">+</button></div><span class="detail-hint">Cliquer pour voir le détail →</span></article>`).join('');
     list.querySelectorAll('.product-card').forEach((card) => {
       const product = products.find((item) => String(item.id) === card.dataset.productId);
@@ -71,7 +78,20 @@ async function loadProducts() {
       card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(product); } });
     });
     list.querySelectorAll('.add-button').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); addToCart(button.dataset.productId, button); }));
-  } catch (error) { setMessage('catalogue-message', `Catalogue indisponible : ${error.message}`, 'error'); }
+}
+
+function filterAndSortProducts() {
+  const search = document.getElementById('product-search').value.trim().toLowerCase();
+  const sort = document.getElementById('product-sort').value;
+  const filtered = catalogueProducts.filter((product) => `${product.name} ${product.description}`.toLowerCase().includes(search));
+  const sorted = [...filtered].sort((a, b) => {
+    if (sort === 'name') return a.name.localeCompare(b.name);
+    if (sort === 'price-asc') return a.price - b.price;
+    if (sort === 'price-desc') return b.price - a.price;
+    if (sort === 'stock') return b.stock - a.stock;
+    return a.id - b.id;
+  });
+  renderProducts(sorted);
 }
 
 function openProductModal(product) {
@@ -156,5 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('checkout-button')?.addEventListener('click', checkout);
   document.querySelectorAll('[data-close-modal]').forEach((element) => element.addEventListener('click', closeProductModal));
   document.getElementById('modal-add-button')?.addEventListener('click', (event) => addToCart(event.currentTarget.dataset.productId, event.currentTarget));
+  document.getElementById('product-search')?.addEventListener('input', filterAndSortProducts);
+  document.getElementById('product-sort')?.addEventListener('change', filterAndSortProducts);
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProductModal(); });
 });
