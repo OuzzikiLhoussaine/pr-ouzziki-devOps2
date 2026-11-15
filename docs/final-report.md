@@ -54,24 +54,7 @@ pipeline Jenkins.
 
 Le projet est organisé en **monorepo** :
 
-```text
-pr-ouzziki-devOps2/
-├── services/
-│   ├── catalogue/    # API catalogue produits      (port 3000)
-│   ├── panier/       # API panier                  (port 3001)
-│   └── commandes/    # API commandes               (port 3002)
-├── frontend/         # Site web statique (Nginx)   (port 80)
-├── infra/
-│   ├── docker/       # Fichiers liés à Docker
-│   └── kubernetes/   # Manifests K8s + Ingress
-├── monitoring/
-│   └── nagios/       # Configuration de supervision
-├── ci/
-│   └── jenkins/      # Image Jenkins outillée
-├── scripts/          # Scripts de déploiement / teardown
-├── docs/             # Documentation, contrat d'API, captures
-└── Jenkinsfile       # Pipeline monorepo
-```
+![Architecture du monorepo](images/monorepo-structure.svg)
 
 ### Architecture logique
 
