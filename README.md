@@ -2,7 +2,7 @@
 
 Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
-Version actuelle : **0.2.3** — CI/CD Jenkins et déploiement Kubernetes validés.
+Version actuelle : **0.2.4** — ShopSmart et catalogue enrichi validés.
 
 ## Sécurité des dépendances
 

@@ -20,6 +20,17 @@ MAJEURE.MINEURE.CORRECTIF
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
 
+## [0.2.4] — 2026-11-15
+
+### Ajouté
+
+- nouvelle identité visuelle frontend **ShopSmart** ;
+- six produits dans le catalogue ;
+- illustrations SVG locales pour chaque produit ;
+- cartes produits avec images, zoom au survol et texte alternatif ;
+- validation de la nouvelle interface via Docker et Minikube ;
+- validation des six produits via l’Ingress Kubernetes.
+
 ## [0.2.3] — 2026-11-15
 
 ### Ajouté
@@ -80,7 +91,8 @@ MAJEURE.MINEURE.CORRECTIF
 - configuration Nagios et checks HTTP ;
 - documentation d’architecture et contrats d’API.
 
-[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.3...HEAD
+[Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.4
 [0.2.3]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.3
 [0.2.2]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.2
 [0.2.1]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.2.1
