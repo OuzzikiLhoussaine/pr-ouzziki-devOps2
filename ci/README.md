@@ -33,6 +33,42 @@ ouzziki/frontend:v<numéro-build>
 
 La valeur ne doit contenir ni espace ni slash : ne pas écrire `ouzziki /catalogue` ou `ouzziki/shopflow`.
 
+## Pipelines indépendants par microservice
+
+Chaque microservice dispose de son **propre pipeline** avec son **propre cycle
+de versions**, afin de permettre le déploiement d'un microservice sans
+redéployer les autres :
+
+| Job Jenkins | Jenkinsfile | Portée |
+|---|---|---|
+| `shopflow-catalogue` | `ci/jenkins/pipelines/catalogue/Jenkinsfile` | Catalogue uniquement |
+| `shopflow-panier` | `ci/jenkins/pipelines/panier/Jenkinsfile` | Panier uniquement |
+| `shopflow-commandes` | `ci/jenkins/pipelines/commandes/Jenkinsfile` | Commandes uniquement |
+
+Chaque pipeline indépendant :
+
+1. teste **son** microservice seul (`npm ci` + `npm test`) ;
+2. construit **son** image Docker ;
+3. publie **son** image vers Docker Hub (`PUSH_IMAGES`) ;
+4. met à jour **son** Deployment Kubernetes via `kubectl set image` +
+   `kubectl rollout status` (`DEPLOY_K8S`) — les autres pods ne sont jamais
+   recréés ;
+5. supporte un paramètre `SERVICE_VERSION` (ex : `v2`) pour publier une
+   version explicite du microservice ; vide = `v{BUILD_NUMBER}`.
+
+Créer les trois jobs dans Jenkins :
+
+```bash
+JENKINS_PASSWORD=xxxx ./scripts/create-jenkins-jobs.sh
+```
+
+(ou via l'interface : *New Item → Pipeline*, script path =
+`ci/jenkins/pipelines/<service>/Jenkinsfile`).
+
+Le pipeline monorepo [`Jenkinsfile`](../Jenkinsfile) reste disponible comme
+vue globale : il construit et déploie l'ensemble de la plateforme en une
+exécution (services + frontend).
+
 ## Prérequis de l’agent Jenkins
 
 L’agent doit disposer de :

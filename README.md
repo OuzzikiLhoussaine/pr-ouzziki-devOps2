@@ -68,6 +68,24 @@ Le projet est organisé en **monorepo** :
 Chaque service expose un endpoint `/health` utilisé par la supervision et les
 tests de conteneur.
 
+### Choix de la base de données
+
+La plateforme utilise une **base PostgreSQL partagée** entre le Catalogue et
+les Commandes. Ce choix est justifié à l'échelle du mini-projet :
+
+- les données sont **faiblement couplées** : le catalogue lit et écrit dans
+  les tables `products`, les commandes dans les tables `orders` ; aucune
+  jointure ni transaction ne traverse les deux domaines ;
+- un seul service de données réduit la charge opérationnelle (sauvegardes,
+  supervision, secrets) tout en restant fidèle à l'esprit microservices :
+  chaque service interagit avec ses **propres tables** via sa propre couche
+  d'accès ;
+- l'évolution naturelle est une **base par service** : il suffirait de
+  dupliquer le StatefulSet et de rediriger chaque connexion vers sa propre
+  instance, sans changer la logique métier ;
+- le Panier reste **sans base de données** (état mémoire), ce qui correspond
+  à sa nature éphémère et n'impose aucune persistance partagée.
+
 ---
 
 ## 3. Stack technique
@@ -217,6 +235,32 @@ Le build **#8** s'est terminé en `SUCCESS` : tests verts, images publiées
 
 Le pipeline valide la variable `IMAGE_NAMESPACE` avant la publication afin
 d'éviter les pushes vers un mauvais namespace Docker Hub.
+
+### Pipelines indépendants par microservice
+
+Conformément au défi technique du sujet, chaque microservice dispose de
+**son propre pipeline Jenkins** et de **son propre cycle de versions** :
+
+| Job Jenkins | Jenkinsfile | Portée |
+|---|---|---|
+| `shopflow-catalogue` | `ci/jenkins/pipelines/catalogue/Jenkinsfile` | Catalogue uniquement |
+| `shopflow-panier` | `ci/jenkins/pipelines/panier/Jenkinsfile` | Panier uniquement |
+| `shopflow-commandes` | `ci/jenkins/pipelines/commandes/Jenkinsfile` | Commandes uniquement |
+
+Chaque pipeline indépendant teste, construit, publie et déploie **un seul
+microservice** : le déploiement utilise `kubectl set image` sur le Deployment
+concerné, si bien que les pods des autres services **ne sont jamais
+recréés**. Un paramètre `SERVICE_VERSION` (ex : `v2`) permet de publier une
+version explicite d'un microservice indépendamment des autres.
+
+Création des trois jobs :
+
+```bash
+JENKINS_PASSWORD=xxxx ./scripts/create-jenkins-jobs.sh
+```
+
+Le pipeline monorepo reste disponible comme vue globale (services + frontend
+en une seule exécution).
 
 ---
 
