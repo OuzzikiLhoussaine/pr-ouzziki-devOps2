@@ -49,6 +49,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | Frontend | ✅ Terminé |
 | Tests automatisés Catalogue, Panier et Commandes | ✅ Terminés |
 | Images Docker Catalogue, Panier, Commandes et Frontend | ✅ Terminées |
+| Environnement Docker Compose | ✅ Validé |
 | Kubernetes et Ingress | ⏳ À développer |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
@@ -123,6 +124,51 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 ## Démarrage prévu
 
 Les services seront développés indépendamment et pourront être lancés séparément. Les commandes de démarrage seront ajoutées dans chaque README de service au fur et à mesure de l’implémentation.
+
+## Lancer toute la plateforme avec Docker Compose
+
+Docker Compose démarre PostgreSQL, les trois microservices et le frontend dans un réseau privé commun :
+
+PostgreSQL n’est volontairement pas exposé sur l’hôte. Les services y accèdent via le nom Docker `postgres:5432`.
+
+```bash
+docker compose up -d --build
+```
+
+Si le port `8080` est déjà utilisé, choisir un autre port :
+
+```bash
+FRONTEND_PORT=8081 docker compose up -d --build
+```
+
+Accès disponibles :
+
+```text
+Frontend : http://localhost:8080
+Catalogue : http://localhost:8080/api/catalogue/products
+Panier : http://localhost:8080/api/panier/cart/user1
+Commandes : http://localhost:8080/api/commandes/orders/user1
+```
+
+Vérifier l’état des conteneurs :
+
+```bash
+docker compose ps
+```
+
+Arrêter l’environnement :
+
+```bash
+docker compose down
+```
+
+Pour supprimer également les données PostgreSQL locales :
+
+```bash
+docker compose down -v
+```
+
+L’environnement Compose a été validé avec les flux suivants : catalogue, ajout au panier, consultation du panier, création d’une commande et consultation de l’historique.
 
 ## Workflow Git
 

@@ -70,7 +70,7 @@ router.post('/', async (req, res) => {
     await client.query('COMMIT');
 
     return res.status(201).json({
-      orderId: order.id,
+      orderId: Number(order.id),
       status: order.status,
       createdAt: order.created_at,
     });
@@ -118,7 +118,7 @@ router.get('/:userId', async (req, res) => {
     for (const row of result.rows) {
       if (!orders.has(row.order_id)) {
         orders.set(row.order_id, {
-          orderId: row.order_id,
+          orderId: Number(row.order_id),
           items: [],
           totalAmount: Number(row.total_amount),
           status: row.status,
@@ -128,7 +128,7 @@ router.get('/:userId', async (req, res) => {
 
       if (row.product_id !== null) {
         orders.get(row.order_id).items.push({
-          productId: row.product_id,
+          productId: Number(row.product_id),
           name: row.name,
           quantity: row.quantity,
           unitPrice: Number(row.unit_price),
