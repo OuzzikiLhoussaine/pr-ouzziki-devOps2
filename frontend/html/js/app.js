@@ -1,11 +1,11 @@
 const USER_ID = 'user1';
 const PRODUCT_IMAGES = {
-  1: 'images/laptop-pro-14.svg',
-  2: 'images/headphones-nova.svg',
-  3: 'images/usb-c-hub.svg',
-  4: 'images/smartwatch-pulse.svg',
-  5: 'images/backpack-urban.svg',
-  6: 'images/keyboard-mech.svg',
+  1: 'images/laptop-pro-14.jpg',
+  2: 'images/headphones-nova.jpg',
+  3: 'images/usb-c-hub.jpg',
+  4: 'images/smartwatch-pulse.jpg',
+  5: 'images/backpack-urban.jpg',
+  6: 'images/keyboard-mech.jpg',
 };
 
 const money = (value) => `${Number(value || 0).toFixed(2).replace('.', ',')} MAD`;

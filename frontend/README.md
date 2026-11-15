@@ -14,7 +14,7 @@ L’identité visuelle publique du site est **ShopSmart**. Le nom technique du p
 
 ## Catalogue visuel
 
-Le catalogue contient six produits avec des illustrations SVG locales dans `html/images/` :
+Le catalogue contient six produits avec des photos réalistes locales dans `html/images/` :
 
 - Laptop Pro 14 ;
 - Casque audio Nova ;
@@ -23,7 +23,7 @@ Le catalogue contient six produits avec des illustrations SVG locales dans `html
 - Sac à dos Urban ;
 - Clavier mécanique Air.
 
-Les illustrations sont légères, versionnées avec le frontend et ne dépendent d’aucun service d’images externe.
+Les photos sont téléchargées localement, versionnées avec le frontend et ne dépendent d’aucun service d’images au runtime. Elles proviennent d’Unsplash et leurs URLs sources sont documentées dans [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md).
 
 La version ShopSmart a été vérifiée sur Minikube avec six produits visibles via l’Ingress.
 

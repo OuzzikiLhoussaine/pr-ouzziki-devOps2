@@ -182,7 +182,7 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - nom public du site : **ShopSmart** ;
 - trois pages : Catalogue, Panier et Commandes ;
 - interface responsive avec une identité visuelle ShopSmart ;
-- six produits avec illustrations SVG locales ;
+- six produits avec photos réalistes locales ;
 - appels API relatifs préparés pour l’Ingress ;
 - ajout au panier, suppression, total et création de commande ;
 - vidage automatique du panier après création réussie d’une commande ;
