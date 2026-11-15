@@ -282,6 +282,8 @@ Le pipeline unique [`Jenkinsfile`](Jenkinsfile) teste les trois APIs, valide le 
 
 La configuration et les prérequis sont documentés dans [`ci/README.md`](ci/README.md).
 
+Pour un agent Jenkins Docker complet, utiliser l’image documentée dans [`ci/jenkins/README.md`](ci/jenkins/README.md).
+
 ## Versioning et releases
 
 Le projet suit le versioning sémantique :

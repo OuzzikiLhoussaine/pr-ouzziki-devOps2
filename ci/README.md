@@ -30,3 +30,5 @@ L’agent doit disposer de :
 - Docker Compose v2 ;
 - kubectl si le déploiement Kubernetes est activé ;
 - le plugin Jenkins Credentials Binding.
+
+Une image Jenkins contenant les outils nécessaires est disponible dans [`ci/jenkins/`](jenkins/). Elle ajoute Node.js, npm, Docker, Docker Compose et kubectl à Jenkins.
