@@ -48,7 +48,7 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 | API Commandes | ✅ Terminée |
 | Frontend | ✅ Terminé |
 | Tests automatisés Catalogue, Panier et Commandes | ✅ Terminés |
-| Images Docker Catalogue, Panier et Commandes | ✅ Terminées |
+| Images Docker Catalogue, Panier, Commandes et Frontend | ✅ Terminées |
 | Kubernetes et Ingress | ⏳ À développer |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
@@ -104,6 +104,7 @@ Les détails d’installation et de configuration se trouvent dans [`services/ca
 - appels API relatifs préparés pour l’Ingress ;
 - ajout au panier, suppression, total et création de commande ;
 - historique des commandes avec statuts ;
+- image Nginx Alpine avec healthcheck ;
 - documentation dans [`frontend/README.md`](frontend/README.md).
 
 ## Principes techniques

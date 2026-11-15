@@ -39,3 +39,25 @@ http://localhost:8080/history.html
 ```
 
 Le serveur Python permet de vérifier l’interface et la navigation. L’intégration réelle des URLs `/api/...` nécessite l’Ingress ou un proxy inverse local.
+
+## Docker
+
+Construire l’image depuis le dossier racine du projet :
+
+```bash
+docker build -t shopflow/frontend:dev ./frontend
+```
+
+Lancer le frontend :
+
+```bash
+docker run --rm --name shopflow-frontend -p 8080:80 shopflow/frontend:dev
+```
+
+Ouvrir ensuite :
+
+```text
+http://localhost:8080/index.html
+```
+
+L’image utilise Nginx Alpine et possède un healthcheck HTTP.
