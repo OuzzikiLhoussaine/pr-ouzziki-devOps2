@@ -14,18 +14,19 @@
 1. [Introduction](#1-introduction)
 2. [Architecture du projet](#2-architecture-du-projet)
 3. [Stack technique](#3-stack-technique)
-4. [Frontend ShopSmart](#4-frontend-shopsmart)
-5. [Tests unitaires](#5-tests-unitaires)
-6. [Docker Compose — environnement local](#6-docker-compose--environnement-local)
-7. [CI/CD — Jenkins](#7-cicd--jenkins)
-8. [Publication Docker Hub](#8-publication-docker-hub)
-9. [Déploiement Kubernetes](#9-déploiement-kubernetes)
-10. [Supervision — Nagios](#10-supervision--nagios)
-11. [Gestion des versions](#11-gestion-des-versions)
-12. [Gouvernance du dépôt](#12-gouvernance-du-dépôt)
-13. [Sécurité](#13-sécurité)
-14. [Difficultés rencontrées et solutions](#14-difficultés-rencontrées-et-solutions)
-15. [Conclusion et perspectives](#15-conclusion-et-perspectives)
+4. [Concepts et pratiques mis en œuvre](#4-concepts-et-pratiques-mis-en-œuvre)
+5. [Frontend ShopSmart](#5-frontend-shopsmart)
+6. [Tests unitaires](#6-tests-unitaires)
+7. [Docker Compose — environnement local](#7-docker-compose--environnement-local)
+8. [CI/CD — Jenkins](#8-cicd--jenkins)
+9. [Publication Docker Hub](#9-publication-docker-hub)
+10. [Déploiement Kubernetes](#10-déploiement-kubernetes)
+11. [Supervision — Nagios](#11-supervision--nagios)
+12. [Gestion des versions](#12-gestion-des-versions)
+13. [Gouvernance du dépôt](#13-gouvernance-du-dépôt)
+14. [Sécurité](#14-sécurité)
+15. [Difficultés rencontrées et solutions](#15-difficultés-rencontrées-et-solutions)
+16. [Conclusion et perspectives](#16-conclusion-et-perspectives)
 
 ---
 
@@ -47,6 +48,11 @@ professionnelle couvrant l'ensemble du cycle de vie applicatif :
 La marque commerciale du site est **ShopSmart** ; le nom technique
 (`shopflow`) est conservé pour les images Docker, le namespace Kubernetes et le
 pipeline Jenkins.
+
+La démarche suit la progression de la chaîne conteneur → orchestrateur →
+supervision : d'abord encapsuler chaque brique dans un conteneur, puis
+orchestrer l'ensemble sur Kubernetes, et enfin superviser les services en
+production.
 
 ---
 
@@ -82,7 +88,29 @@ tests de conteneur.
 
 ---
 
-## 4. Frontend ShopSmart
+## 4. Concepts et pratiques mis en œuvre
+
+Le projet couvre la chaîne complète — de la conteneurisation d'une application
+isolée jusqu'à la supervision de son orchestration :
+
+| Pratique | Mise en œuvre dans le projet |
+|---|---|
+| Conteneurs vs virtualisation | chaque brique de la plateforme s'exécute dans un conteneur Docker partageant le noyau de l'hôte — aucune machine virtuelle nécessaire |
+| Dockerfile de production | 4 Dockerfiles multi-stage sur bases Alpine (3 services + frontend) |
+| Healthcheck | instruction `HEALTHCHECK` dans les 4 Dockerfiles et `healthcheck:` dans Compose, contrôles sur `/health` ; états `starting / healthy / unhealthy` visibles dans `docker ps` |
+| Réseau et volumes | réseau Compose dédié `shopflow` ; volumes et montages de seed SQL en lecture seule |
+| Registre d'images | publication des 4 images sur Docker Hub via le pipeline |
+| Compose multi-services | ordre de démarrage garanti avec `condition: service_healthy` |
+| Cluster Kubernetes | Minikube, namespace `shopflow` : pods, Deployments, Services, Ingress |
+| Approche déclarative | manifests YAML appliqués par `kubectl apply`, vérifiés par `kubectl rollout status` |
+| ConfigMap | `shopflow-config` (URLs internes des services) + seed SQL des produits |
+| Secret | `shopflow-secrets` (identifiants PostgreSQL) |
+| Diagnostic | `kubectl get / describe / logs`, `port-forward` pour tester les routes Ingress |
+| Supervision | objets hôtes, services, contacts et commandes Nagios ; plugin `check_http` ; états `OK / WARNING / CRITICAL` ; notifications configurées |
+
+---
+
+## 5. Frontend ShopSmart
 
 Le frontend est un site statique servi par Nginx, qui consomme les trois APIs
 via un routage `/api/*`. Il comprend trois pages : **Catalogue**, **Panier**
@@ -127,7 +155,7 @@ commande apparaît dans l'historique.
 
 ---
 
-## 5. Tests unitaires
+## 6. Tests unitaires
 
 Chaque service possède sa propre suite de tests Jest + Supertest, soit
 **29 tests unitaires** au total :
@@ -156,7 +184,7 @@ cd services/commandes && npm test
 
 ---
 
-## 6. Docker Compose — environnement local
+## 7. Docker Compose — environnement local
 
 `docker-compose.yml` démarre les cinq conteneurs (PostgreSQL, catalogue,
 panier, commandes, frontend) avec des *healthchecks* ; tous affichent l'état
@@ -168,7 +196,7 @@ Port frontend configurable via la variable `FRONTEND_PORT` (défaut : 8080).
 
 ---
 
-## 7. CI/CD — Jenkins
+## 8. CI/CD — Jenkins
 
 Le pipeline Jenkins est défini dans un **Jenkinsfile monorepo**. Jenkins
 tourne dans un conteneur personnalisé (`shopflow/jenkins:tools`) incluant
@@ -193,7 +221,7 @@ d'éviter les pushes vers un mauvais namespace Docker Hub.
 
 ---
 
-## 8. Publication Docker Hub
+## 9. Publication Docker Hub
 
 Les images sont publiées sous le namespace `ouzziki` :
 
@@ -206,7 +234,7 @@ Les images sont publiées sous le namespace `ouzziki` :
 
 ---
 
-## 9. Déploiement Kubernetes
+## 10. Déploiement Kubernetes
 
 Le cluster **Minikube** héberge le namespace `shopflow` : 4 Deployments
 (catalogue, panier, commandes, frontend) + un StatefulSet PostgreSQL, exposés
@@ -246,7 +274,7 @@ Déploiement et suppression :
 
 ---
 
-## 10. Supervision — Nagios
+## 11. Supervision — Nagios
 
 Nagios Core surveille la disponibilité HTTP des quatre composants :
 
@@ -268,7 +296,7 @@ relié au réseau Compose de la plateforme.
 
 ---
 
-## 11. Gestion des versions
+## 12. Gestion des versions
 
 Le projet suit le **versioning sémantique**. Chaque version est taguée et
 publiée comme GitHub Release avec ses notes :
@@ -287,7 +315,7 @@ publiée comme GitHub Release avec ses notes :
 
 ---
 
-## 12. Gouvernance du dépôt
+## 13. Gouvernance du dépôt
 
 La branche `main` est protégée sur GitHub :
 
@@ -304,7 +332,7 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
 
 ---
 
-## 13. Sécurité
+## 14. Sécurité
 
 - **Identifiants** : aucune donnée sensible dans le dépôt ; mots de passe via
   variables d'environnement (`NAGIOSADMIN_PASSWORD`, secrets PostgreSQL).
@@ -312,13 +340,13 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
   3 alertes faibles restantes sont limitées aux outils de développement
   (Jest) et documentées dans [`SECURITY.md`](SECURITY.md).
 - **Images Docker** : bases Alpine, pas de root inutile, images légères.
-- **Branche protégée** : voir section 12.
+- **Branche protégée** : voir section 13.
 - **Crédits images** : sources photographiques listées dans
   [`frontend/ATTRIBUTIONS.md`](frontend/ATTRIBUTIONS.md).
 
 ---
 
-## 14. Difficultés rencontrées et solutions
+## 15. Difficultés rencontrées et solutions
 
 | Difficulté | Solution apportée |
 |---|---|
@@ -331,7 +359,7 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
 
 ---
 
-## 15. Conclusion et perspectives
+## 16. Conclusion et perspectives
 
 Le projet atteint son objectif : une plateforme e-commerce microservices
 **fonctionnelle de bout en bout**, équipée d'une chaîne DevOps complète —
@@ -340,12 +368,13 @@ CI/CD, supervision, versioning et gouvernance Git.
 
 **Perspectives d'évolution :**
 
+- authentification utilisateur (JWT) et persistance du panier par utilisateur ;
+- Helm chart pour simplifier les déploiements Kubernetes ;
+- exploration de Docker Swarm en alternative d'orchestration ;
+- définition de `requests` / `limits` de ressources pour tous les pods ;
 - scan de vulnérabilités des images (Trivy) dans le pipeline ;
 - déploiement continu automatique (webhook Jenkins) ;
 - monitoring applicatif (Prometheus + Grafana) en complément de Nagios ;
-- authentification utilisateur (JWT) et persistance du panier par utilisateur ;
-- Helm chart pour simplifier les déploiements Kubernetes ;
-- migration de la version 1.0 avec release `v1.0.0`.
 
 ---
 

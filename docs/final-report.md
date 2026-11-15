@@ -48,6 +48,11 @@ La marque commerciale du site est **ShopSmart** ; le nom technique
 (`shopflow`) est conservé pour les images Docker, le namespace Kubernetes et le
 pipeline Jenkins.
 
+La démarche suit la progression de la chaîne conteneur → orchestrateur →
+supervision : d'abord encapsuler chaque brique dans un conteneur, puis
+orchestrer l'ensemble sur Kubernetes, et enfin superviser les services en
+production.
+
 ---
 
 ## 2. Architecture du projet
@@ -127,7 +132,7 @@ commande apparaît dans l'historique.
 
 ---
 
-## 5. Tests unitaires
+## 6. Tests unitaires
 
 Chaque service possède sa propre suite de tests Jest + Supertest, soit
 **29 tests unitaires** au total :
@@ -156,7 +161,7 @@ cd services/commandes && npm test
 
 ---
 
-## 6. Docker Compose — environnement local
+## 7. Docker Compose — environnement local
 
 `docker-compose.yml` démarre les cinq conteneurs (PostgreSQL, catalogue,
 panier, commandes, frontend) avec des *healthchecks* ; tous affichent l'état
@@ -168,7 +173,7 @@ Port frontend configurable via la variable `FRONTEND_PORT` (défaut : 8080).
 
 ---
 
-## 7. CI/CD — Jenkins
+## 8. CI/CD — Jenkins
 
 Le pipeline Jenkins est défini dans un **Jenkinsfile monorepo**. Jenkins
 tourne dans un conteneur personnalisé (`shopflow/jenkins:tools`) incluant
@@ -193,7 +198,7 @@ d'éviter les pushes vers un mauvais namespace Docker Hub.
 
 ---
 
-## 8. Publication Docker Hub
+## 9. Publication Docker Hub
 
 Les images sont publiées sous le namespace `ouzziki` :
 
@@ -206,7 +211,7 @@ Les images sont publiées sous le namespace `ouzziki` :
 
 ---
 
-## 9. Déploiement Kubernetes
+## 10. Déploiement Kubernetes
 
 Le cluster **Minikube** héberge le namespace `shopflow` : 4 Deployments
 (catalogue, panier, commandes, frontend) + un StatefulSet PostgreSQL, exposés
@@ -246,7 +251,7 @@ Déploiement et suppression :
 
 ---
 
-## 10. Supervision — Nagios
+## 11. Supervision — Nagios
 
 Nagios Core surveille la disponibilité HTTP des quatre composants :
 
@@ -268,7 +273,7 @@ relié au réseau Compose de la plateforme.
 
 ---
 
-## 11. Gestion des versions
+## 12. Gestion des versions
 
 Le projet suit le **versioning sémantique**. Chaque version est taguée et
 publiée comme GitHub Release avec ses notes :
@@ -287,7 +292,7 @@ publiée comme GitHub Release avec ses notes :
 
 ---
 
-## 12. Gouvernance du dépôt
+## 13. Gouvernance du dépôt
 
 La branche `main` est protégée sur GitHub :
 
@@ -304,7 +309,7 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
 
 ---
 
-## 13. Sécurité
+## 14. Sécurité
 
 - **Identifiants** : aucune donnée sensible dans le dépôt ; mots de passe via
   variables d'environnement (`NAGIOSADMIN_PASSWORD`, secrets PostgreSQL).
@@ -312,13 +317,13 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
   3 alertes faibles restantes sont limitées aux outils de développement
   (Jest) et documentées dans [`SECURITY.md`](../SECURITY.md).
 - **Images Docker** : bases Alpine, pas de root inutile, images légères.
-- **Branche protégée** : voir section 12.
+- **Branche protégée** : voir section 13.
 - **Crédits images** : sources photographiques listées dans
   [`frontend/ATTRIBUTIONS.md`](../frontend/ATTRIBUTIONS.md).
 
 ---
 
-## 14. Difficultés rencontrées et solutions
+## 15. Difficultés rencontrées et solutions
 
 | Difficulté | Solution apportée |
 |---|---|
@@ -331,7 +336,7 @@ Le workflow appliqué : branches `feature/*` → `dev` → Pull Request → `mai
 
 ---
 
-## 15. Conclusion et perspectives
+## 16. Conclusion et perspectives
 
 Le projet atteint son objectif : une plateforme e-commerce microservices
 **fonctionnelle de bout en bout**, équipée d'une chaîne DevOps complète —
@@ -340,12 +345,13 @@ CI/CD, supervision, versioning et gouvernance Git.
 
 **Perspectives d'évolution :**
 
+- authentification utilisateur (JWT) et persistance du panier par utilisateur ;
+- Helm chart pour simplifier les déploiements Kubernetes ;
+- exploration de Docker Swarm en alternative d'orchestration ;
+- définition de `requests` / `limits` de ressources pour tous les pods ;
 - scan de vulnérabilités des images (Trivy) dans le pipeline ;
 - déploiement continu automatique (webhook Jenkins) ;
 - monitoring applicatif (Prometheus + Grafana) en complément de Nagios ;
-- authentification utilisateur (JWT) et persistance du panier par utilisateur ;
-- Helm chart pour simplifier les déploiements Kubernetes ;
-- migration de la version 1.0 avec release `v1.0.0`.
 
 ---
 
