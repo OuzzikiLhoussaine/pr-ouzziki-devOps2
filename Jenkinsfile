@@ -27,13 +27,24 @@ pipeline {
 
     environment {
         IMAGE_TAG = "v${BUILD_NUMBER}"
-        CATALOGUE_IMAGE = "${params.IMAGE_NAMESPACE}/catalogue:${IMAGE_TAG}"
-        PANIER_IMAGE = "${params.IMAGE_NAMESPACE}/panier:${IMAGE_TAG}"
-        COMMANDES_IMAGE = "${params.IMAGE_NAMESPACE}/commandes:${IMAGE_TAG}"
-        FRONTEND_IMAGE = "${params.IMAGE_NAMESPACE}/frontend:${IMAGE_TAG}"
     }
 
     stages {
+        stage('Initialize parameters') {
+            steps {
+                script {
+                    def namespace = params.IMAGE_NAMESPACE.trim()
+                    if (!(namespace ==~ /[a-z0-9]+(?:[._-][a-z0-9]+)*/)) {
+                        error("IMAGE_NAMESPACE invalide: '${params.IMAGE_NAMESPACE}'. Utiliser uniquement un nom Docker Hub, par exemple 'ouzziki', sans espace ni slash.")
+                    }
+                    env.IMAGE_NAMESPACE = namespace
+                    env.CATALOGUE_IMAGE = "${namespace}/catalogue:${env.IMAGE_TAG}"
+                    env.PANIER_IMAGE = "${namespace}/panier:${env.IMAGE_TAG}"
+                    env.COMMANDES_IMAGE = "${namespace}/commandes:${env.IMAGE_TAG}"
+                    env.FRONTEND_IMAGE = "${namespace}/frontend:${env.IMAGE_TAG}"
+                }
+            }
+        }
         stage('Validation') {
             parallel {
                 stage('Tests Catalogue') {

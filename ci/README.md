@@ -31,6 +31,8 @@ ouzziki/commandes:v<numéro-build>
 ouzziki/frontend:v<numéro-build>
 ```
 
+La valeur ne doit contenir ni espace ni slash : ne pas écrire `ouzziki /catalogue` ou `ouzziki/shopflow`.
+
 ## Prérequis de l’agent Jenkins
 
 L’agent doit disposer de :
