@@ -4,6 +4,20 @@ Projet personnel DevOps II réalisé par **Ouzziki Lhoussaine**.
 
 Version actuelle : **0.1.0** — première version intégrée.
 
+## Audit de la version 0.1.0
+
+| Vérification | Résultat |
+|---|---|
+| Tests unitaires Catalogue | ✅ 9 tests réussis |
+| Tests unitaires Panier | ✅ 10 tests réussis |
+| Tests unitaires Commandes | ✅ 9 tests réussis |
+| Docker Compose | ✅ 5 conteneurs `healthy` |
+| Smoke tests via Nginx | ✅ Catalogue, Panier et Commandes accessibles |
+| Validation syntaxique YAML | ✅ 8 manifests valides |
+| Tag Git | ✅ `v0.1.0` publié |
+
+La validation de déploiement Kubernetes sur Minikube reste à effectuer sur un cluster correctement configuré.
+
 ShopFlow est une plateforme e-commerce composée de microservices indépendants, d’un frontend web, d’une base de données et d’une chaîne CI/CD. Ce dépôt utilise une organisation **monorepo** afin de faciliter le développement, les tests et le déploiement d’un projet réalisé individuellement.
 
 ## Objectifs
