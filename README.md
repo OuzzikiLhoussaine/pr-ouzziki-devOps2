@@ -55,6 +55,23 @@ curl http://<INGRESS-IP>/api/commandes/orders/user1
 curl http://<INGRESS-IP>/
 ```
 
+Alternative sans privilèges root : rediriger temporairement le contrôleur Ingress vers le port local `18080` :
+
+```bash
+kubectl -n ingress-nginx port-forward service/ingress-nginx-controller 18080:80
+```
+
+Dans un deuxième terminal, tester :
+
+```bash
+curl http://127.0.0.1:18080/api/catalogue/products
+curl http://127.0.0.1:18080/api/panier/cart/user1
+curl http://127.0.0.1:18080/api/commandes/orders/user1
+curl http://127.0.0.1:18080/
+```
+
+Ces routes Ingress ont été validées avec succès sur le cluster Minikube.
+
 ShopFlow est une plateforme e-commerce composée de microservices indépendants, d’un frontend web, d’une base de données et d’une chaîne CI/CD. Ce dépôt utilise une organisation **monorepo** afin de faciliter le développement, les tests et le déploiement d’un projet réalisé individuellement.
 
 ## Objectifs

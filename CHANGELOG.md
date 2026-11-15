@@ -16,8 +16,6 @@ MAJEURE.MINEURE.CORRECTIF
 
 ### À venir
 
-- validation des routes Ingress avec `minikube tunnel` ;
-- déploiement et validation sur Minikube ;
 - intégration Jenkins avec un registre Docker ;
 - authentification utilisateur ;
 - remplacement éventuel du stockage mémoire du Panier par Redis.
@@ -39,6 +37,7 @@ MAJEURE.MINEURE.CORRECTIF
 - pipeline Jenkins monorepo ;
 - configuration Nagios et checks HTTP ;
 - documentation d’architecture et contrats d’API.
+- validation des Deployments, Services et routes Ingress sur Minikube.
 
 [Non publié]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/OuzzikiLhoussaine/pr-ouzziki-devOps2/releases/tag/v0.1.0
