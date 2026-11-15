@@ -43,15 +43,38 @@ Le détail de l’architecture est disponible dans [`docs/architecture.md`](docs
 |---|---|
 | Initialisation du monorepo | ✅ Terminée |
 | Architecture et documentation | ✅ Initialisées |
-| API Catalogue | ⏳ À développer |
+| API Catalogue | ✅ Terminée |
 | API Panier | ⏳ À développer |
 | API Commandes | ⏳ À développer |
 | Frontend | ⏳ À développer |
-| Tests automatisés | ⏳ À développer |
-| Images Docker | ⏳ À développer |
+| Tests automatisés Catalogue | ✅ Terminés |
+| Image Docker Catalogue | ✅ Terminée |
 | Kubernetes et Ingress | ⏳ À développer |
 | CI/CD Jenkins | ⏳ À développer |
 | Supervision et alertes | ⏳ À développer |
+
+## Dernières étapes réalisées
+
+### Service Catalogue
+
+- API Express disponible sur le port `3000` ;
+- routes `GET /health`, `GET /products` et `GET /products/:id` ;
+- schéma PostgreSQL et données initiales ;
+- 9 tests Jest/Supertest réussis ;
+- couverture de code supérieure à 95 % ;
+- image Docker multi-stage avec healthcheck ;
+- conteneur testé avec succès sur `GET /health`.
+
+### Commandes de vérification du Catalogue
+
+```bash
+cd services/catalogue
+npm test
+npm run test:coverage
+docker build -t shopflow/catalogue:dev .
+```
+
+Les détails d’installation et de configuration se trouvent dans [`services/catalogue/README.md`](services/catalogue/README.md).
 
 ## Principes techniques
 
