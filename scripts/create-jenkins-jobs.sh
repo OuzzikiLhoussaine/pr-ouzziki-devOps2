@@ -33,8 +33,14 @@ require_command curl
 require_command python3
 
 # --- Récupération du crumb CSRF (nécessaire avec un mot de passe) ---
+# Le crumb est lié à la session : réutiliser le même cookie de session
+# pour le crumb et pour les requêtes qui suivent.
+COOKIE_JAR=$(mktemp)
+trap 'rm -f "${COOKIE_JAR}"' EXIT
+
 echo "Récupération du crumb CSRF..."
 CRUMB_JSON=$(curl -s --fail --user "${JENKINS_USER}:${JENKINS_PASSWORD}" \
+  --cookie-jar "${COOKIE_JAR}" \
   "${JENKINS_URL}/crumbIssuer/api/json")
 CRUMB_FIELD=$(echo "${CRUMB_JSON}" | python3 -c 'import sys, json; print(json.load(sys.stdin)["crumbRequestField"])')
 CRUMB_VALUE=$(echo "${CRUMB_JSON}" | python3 -c 'import sys, json; print(json.load(sys.stdin)["crumb"])')
@@ -42,6 +48,7 @@ CRUMB_VALUE=$(echo "${CRUMB_JSON}" | python3 -c 'import sys, json; print(json.lo
 post() {
   curl -s --fail \
     --user "${JENKINS_USER}:${JENKINS_PASSWORD}" \
+    --cookie "${COOKIE_JAR}" \
     --header "${CRUMB_FIELD}: ${CRUMB_VALUE}" \
     --header "Content-Type: application/xml" \
     --data-binary "@-" \
