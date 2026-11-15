@@ -21,7 +21,7 @@ pipeline {
         string(
             name: 'IMAGE_NAMESPACE',
             defaultValue: 'shopflow',
-            description: 'Namespace Docker, par exemple votre-utilisateur/shopflow'
+            description: 'Nom d’utilisateur Docker Hub uniquement, par exemple ouzziki'
         )
     }
 

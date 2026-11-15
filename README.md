@@ -280,6 +280,8 @@ Le script de déploiement applique les ressources dans l’ordre suivant : names
 
 Le pipeline unique [`Jenkinsfile`](Jenkinsfile) teste les trois APIs, valide le frontend, construit les quatre images Docker et permet de publier ou déployer avec des paramètres Jenkins.
 
+Lors d’une publication Docker Hub, le paramètre `IMAGE_NAMESPACE` doit être uniquement ton nom d’utilisateur Docker Hub, par exemple `ouzziki`.
+
 La configuration et les prérequis sont documentés dans [`ci/README.md`](ci/README.md).
 
 Pour un agent Jenkins Docker complet, utiliser l’image documentée dans [`ci/jenkins/README.md`](ci/jenkins/README.md).

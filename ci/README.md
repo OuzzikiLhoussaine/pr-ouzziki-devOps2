@@ -21,6 +21,16 @@ dockerhub-credentials
 
 Les paramètres `PUSH_IMAGES` et `DEPLOY_K8S` sont désactivés par défaut pour éviter toute publication ou modification accidentelle.
 
+Pour publier sur Docker Hub, `IMAGE_NAMESPACE` doit contenir uniquement le nom d’utilisateur Docker Hub. Le pipeline ajoute ensuite les noms des images :
+
+```text
+IMAGE_NAMESPACE=ouzziki
+ouzziki/catalogue:v<numéro-build>
+ouzziki/panier:v<numéro-build>
+ouzziki/commandes:v<numéro-build>
+ouzziki/frontend:v<numéro-build>
+```
+
 ## Prérequis de l’agent Jenkins
 
 L’agent doit disposer de :
