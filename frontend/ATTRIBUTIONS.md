@@ -10,4 +10,3 @@ Les photos produit sont utilisées depuis Unsplash et stockées localement dans 
 | Montre connectée Pulse | `smartwatch-pulse.jpg` | [Unsplash](https://unsplash.com/photos/7Oq9r2CiTLc) |
 | Sac à dos Urban | `backpack-urban.jpg` | [Unsplash](https://unsplash.com/photos/5fNmWej4tAA) |
 | Clavier mécanique Air | `keyboard-mech.jpg` | [Unsplash](https://unsplash.com/photos/4dByh4x7JdU) |
-| Fond du catalogue | `catalogue-background.jpg` | [Unsplash](https://unsplash.com/photos/8b1cWDyvT7Y) |
