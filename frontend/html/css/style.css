@@ -31,7 +31,7 @@ a { color: inherit; }
 .user-chip { align-items: center; color: var(--muted); display: flex; font-size: .85rem; gap: .5rem; }
 .user-avatar { align-items: center; background: var(--orange); border-radius: 50%; color: #9c4d39; display: inline-flex; font-size: .75rem; font-weight: 700; height: 1.9rem; justify-content: center; width: 1.9rem; }
 
-.hero { align-items: center; display: grid; gap: 3rem; grid-template-columns: 1fr .8fr; min-height: 510px; }
+.hero { align-items: center; background-image: linear-gradient(90deg, rgba(245, 247, 251, .98) 0%, rgba(245, 247, 251, .9) 42%, rgba(233, 231, 255, .42) 100%), url('../images/catalogue-background.jpg'); background-position: center; background-size: cover; border: 1px solid rgba(228, 231, 236, .8); border-radius: 2rem; display: grid; gap: 3rem; grid-template-columns: 1fr .8fr; min-height: 510px; overflow: hidden; padding: 0 3rem; }
 .hero-copy { max-width: 620px; padding: 4rem 0; }
 .section-kicker { color: var(--lime-dark); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .15em; margin-bottom: .75rem; text-transform: uppercase; }
 .hero h1 { font-size: clamp(2.9rem, 6vw, 5.5rem); line-height: 1.01; margin: 0; max-width: 680px; }
