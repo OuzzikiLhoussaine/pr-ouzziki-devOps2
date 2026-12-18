@@ -2,6 +2,10 @@
 
 Les photos produit sont utilisées depuis Unsplash et stockées localement dans `html/images/` afin que le frontend fonctionne sans appel externe au runtime.
 
+## Logo
+
+Le logo ShopSmart (`html/images/shopsmart-logo.png` et `html/images/favicon.png`) est dérivé du fichier source `Logo ShopSmart .png` fourni par l'équipe. Il est optimisé pour le web (redimensionné à 560 px de large, palette 256 couleurs) et utilisé tel quel dans l'en-tête des trois pages, sans dépendance externe.
+
 | Produit | Fichier | Source |
 |---|---|---|
 | Laptop Pro 14 | `laptop-pro-14.jpg` | [Unsplash](https://unsplash.com/photos/6jYoil2GhVk) |
