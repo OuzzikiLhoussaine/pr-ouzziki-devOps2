@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopflow-config
+  namespace: shopflow
+data:
+  CATALOGUE_URL: http://catalogue:3000
+  PANIER_URL: http://panier:3001
+  COMMANDES_URL: http://commandes:3002

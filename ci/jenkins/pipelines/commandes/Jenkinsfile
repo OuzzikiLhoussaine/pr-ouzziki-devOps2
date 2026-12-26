@@ -20,6 +20,11 @@ pipeline {
             defaultValue: false,
             description: 'Déployer les commandes sur Kubernetes après publication'
         )
+        choice(
+            name: 'DEPLOY_TARGET',
+            choices: ['minikube', 'upcloud'],
+            description: 'Cluster Kubernetes cible du déploiement'
+        )
         string(
             name: 'IMAGE_NAMESPACE',
             defaultValue: 'shopflow',
@@ -83,6 +88,8 @@ pipeline {
         stage('Deploy Kubernetes') {
             when { expression { params.DEPLOY_K8S && params.PUSH_IMAGES } }
             steps {
+                script {
+                    def deploy = {
                 sh 'kubectl -n shopflow get deployment/commandes'
                 sh '''
                     kubectl -n shopflow set image deployment/commandes commandes="$COMMANDES_IMAGE"
@@ -90,6 +97,11 @@ pipeline {
                 '''
                 sh 'kubectl -n shopflow get pods -l app=commandes'
                 echo 'Les pods Catalogue et Panier n’ont pas été touchés (vérifiable avec : kubectl -n shopflow get pods -w).'
+                    }
+                    if (params.DEPLOY_TARGET == 'upcloud') {
+                        withCredentials([file(credentialsId: 'kubeconfig-upcloud', variable: 'KUBECONFIG')]) { deploy() }
+                    } else { deploy() }
+                }
             }
         }
     }
