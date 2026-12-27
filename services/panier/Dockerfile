@@ -4,7 +4,10 @@ FROM node:20-alpine AS dependencies
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN for i in 1 2 3; do \
+      npm ci --omit=dev --fetch-retries=5 && test -f node_modules/express/package.json && break; \
+      echo "npm ci incomplet, nouvel essai $i"; rm -rf node_modules; sleep 5; \
+    done && test -f node_modules/express/package.json && npm cache clean --force
 
 # Stage 2: production runtime
 FROM node:20-alpine AS runtime
