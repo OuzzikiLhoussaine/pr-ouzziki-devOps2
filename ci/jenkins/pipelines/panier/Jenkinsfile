@@ -64,7 +64,7 @@ pipeline {
 
         stage('Build image') {
             steps {
-                sh 'docker build -t "$PANIER_IMAGE" services/panier'
+                sh 'docker build --no-cache -t "$PANIER_IMAGE" services/panier'
             }
         }
 

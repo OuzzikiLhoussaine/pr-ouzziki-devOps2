@@ -64,7 +64,7 @@ pipeline {
 
         stage('Build image') {
             steps {
-                sh 'docker build -t "$COMMANDES_IMAGE" services/commandes'
+                sh 'docker build --no-cache -t "$COMMANDES_IMAGE" services/commandes'
             }
         }
 

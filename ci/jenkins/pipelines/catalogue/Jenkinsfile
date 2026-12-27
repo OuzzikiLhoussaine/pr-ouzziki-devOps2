@@ -64,7 +64,7 @@ pipeline {
 
         stage('Build image') {
             steps {
-                sh 'docker build -t "$CATALOGUE_IMAGE" services/catalogue'
+                sh 'docker build --no-cache -t "$CATALOGUE_IMAGE" services/catalogue'
             }
         }
 
