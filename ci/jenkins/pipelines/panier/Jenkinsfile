@@ -64,7 +64,7 @@ pipeline {
 
         stage('Build image') {
             steps {
-                sh 'docker build --no-cache -t "$PANIER_IMAGE" services/panier'
+                sh 'docker build --no-cache --add-host registry.npmjs.org:104.16.6.34 -t "$PANIER_IMAGE" services/panier'
             }
         }
 

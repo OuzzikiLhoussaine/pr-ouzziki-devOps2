@@ -91,16 +91,16 @@ pipeline {
         stage('Build images') {
             parallel {
                 stage('Build Catalogue') {
-                    steps { sh 'docker build --no-cache -t "$CATALOGUE_IMAGE" services/catalogue' }
+                    steps { sh 'docker build --no-cache --add-host registry.npmjs.org:104.16.6.34 -t "$CATALOGUE_IMAGE" services/catalogue' }
                 }
                 stage('Build Panier') {
-                    steps { sh 'docker build --no-cache -t "$PANIER_IMAGE" services/panier' }
+                    steps { sh 'docker build --no-cache --add-host registry.npmjs.org:104.16.6.34 -t "$PANIER_IMAGE" services/panier' }
                 }
                 stage('Build Commandes') {
-                    steps { sh 'docker build --no-cache -t "$COMMANDES_IMAGE" services/commandes' }
+                    steps { sh 'docker build --no-cache --add-host registry.npmjs.org:104.16.6.34 -t "$COMMANDES_IMAGE" services/commandes' }
                 }
                 stage('Build Frontend') {
-                    steps { sh 'docker build --no-cache -t "$FRONTEND_IMAGE" frontend' }
+                    steps { sh 'docker build --no-cache --add-host registry.npmjs.org:104.16.6.34 -t "$FRONTEND_IMAGE" frontend' }
                 }
             }
         }
